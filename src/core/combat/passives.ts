@@ -1,0 +1,26 @@
+import type {Match,Entity,ItemDef,Stats,AttackDef} from '../model.js';
+import {ticks} from '../../content/rules.js';
+import {buff,shield} from './effects.js';
+import {stats} from './stats.js';
+import {nearby} from '../world/grid.js';
+import {distance} from '../math.js';
+type Hook='hit'|'physical'|'special'|'threshold'|'cast'|'move'|'vamp';
+export function itemHook(m:Match,e:Entity,hook:Hook,target?:Entity,attack?:AttackDef,slot=-1,amount=0,prior=0){const p=m.players.find(p=>p.id===e.owner);if(!p||!e.alive)return;const items=[...new Set(p.inventory.slice(0,4).filter((id):id is string=>!!id&&id.length===3))];for(const id of items){const item=m.catalog.items[id],c=p.itemCounters,prefix=`${id}:`;if((p.itemCd[id]??0)>m.tick)continue;let fire=false;
+ switch(item.trigger){case'V':fire=hook==='threshold'&&prior>.5*e.stats.Vida&&e.hp<=.5*e.stats.Vida;break;
+ case'A':if(hook==='hit'&&c[prefix+'cast']!==(c['activeCast']??-1)){if(m.tick-(c[prefix+'time']??-Infinity)>ticks(5))c[prefix+'count']=0;c[prefix+'count']=(c[prefix+'count']??0)+1;c[prefix+'time']=m.tick;c[prefix+'cast']=c.activeCast;fire=c[prefix+'count']>=3}break;
+ case'S':if(hook==='cast'&&(slot===1||slot===3)){c[prefix+'armed']=c.activeCast;c[prefix+'time']=m.tick}fire=hook==='hit'&&c[prefix+'armed']===c.activeCast&&m.tick-(c[prefix+'time']??-Infinity)<=ticks(4);break;
+ case'D':fire=hook==='physical';break;case'R':fire=hook==='special';break;case'M':if(hook==='move'){c[prefix+'distance']=(c[prefix+'distance']??0)+amount;fire=c[prefix+'distance']>=200}break;
+ case'H':if(hook==='cast'){if(m.tick-(c[prefix+'time']??-Infinity)>ticks(6)){for(let i=0;i<4;i++)c[prefix+i]=0;c[prefix+'time']=m.tick}c[prefix+slot]=1;fire=[0,1,2,3].reduce((n,i)=>n+(c[prefix+i]??0),0)>=3}break;
+ case'P':fire=hook==='hit'&&!!target&&(target.stats.Def>=60||target.stats.SpD>=60);break;case'L':fire=hook==='vamp'&&amount>=10;break;case'E':fire=hook==='cast'&&prior>.35*e.stats.Ene&&e.energy<=.35*e.stats.Ene;break}
+ if(!fire)continue;p.itemCd[id]=m.tick+ticks(item.cd);for(const key of Object.keys(c))if(key.startsWith(prefix))delete c[key];benefit(m,e,item);}}
+function benefit(m:Match,e:Entity,item:ItemDef){const power=item.strength,fixed:Partial<Stats>={},relative:Partial<Stats>={};switch(item.benefit){case'V':shield(m,e,`item:${item.id}`,stats(m,e).Vida*.05*power,item.duration);break;case'A':relative.Atk=.12*power;break;case'S':relative.SpA=.12*power;break;case'D':fixed.Def=18*power;fixed.SpD=8*power;break;case'R':fixed.Def=8*power;fixed.SpD=18*power;break;case'M':relative.Vel=.18*power;break;case'H':fixed.HVl=24*power;break;case'P':fixed.Per=18*power;break;case'L':fixed.Vamp=.1*power;fixed.Reg=2*power;break;case'E':e.energy=Math.min(e.stats.Ene,e.energy+12*power);fixed.ERe=3*power;break}buff(m,e,`item:${item.id}`,item.duration,fixed,relative);
+ const troops=nearby(m,e.pos,140).filter(o=>o.team===e.team&&o.kind==='troop');if(item.signature==='V'){const ally=troops.sort((a,b)=>distance(a.pos,e.pos)-distance(b.pos,e.pos)||a.id-b.id)[0];if(ally)shield(m,ally,`army:${e.team}:${item.id}`,15+.01*ally.stats.Vida,item.duration)}if(item.signature==='E')for(const ally of troops)buff(m,ally,`army-energy:${e.team}`,item.duration,{ERe:2});}
+export function castPassive(m:Match,e:Entity,slot:number,attack:AttackDef,castId:number,priorEnergy:number){const p=m.players.find(p=>p.id===e.owner);if(p)p.itemCounters.activeCast=castId;itemHook(m,e,'cast',undefined,attack,slot,0,priorEnergy)}
+export function hitPassive(m:Match,e:Entity,t:Entity,a:AttackDef,slot:number,castId:number,heal:(e:Entity,n:number)=>number){const def=m.catalog.pokemon[e.def],hits=e.hits[String(t.id)]??[];hits.push({tick:m.tick,slot});e.hits[String(t.id)]=hits.filter(h=>m.tick-h.tick<=ticks(6)).slice(-16);if(def.passive==='harvest'&&(e.passive.harvest??0)<=m.tick){heal(e,.06*e.stats.Vida);e.passive.harvest=m.tick+ticks(12)}
+ if(def.passive==='blaze'&&(e.passive.blaze??0)<=m.tick&&new Set(Object.values(e.hits).flat().filter(h=>m.tick-h.tick<=ticks(6)).map(h=>h.slot)).size>=3){e.passive.blaze=m.tick+ticks(10);e.passive.blazeReady=m.tick+ticks(5);e.hits={}}
+ if(def.passive==='unburden'&&(e.passive.unburden??0)<=m.tick&&new Set(e.hits[String(t.id)].filter(h=>m.tick-h.tick<=ticks(3)).map(h=>h.slot)).size>=2){buff(m,e,'unburden',2,{HVl:20},{Vel:.2});e.passive.unburden=m.tick+ticks(7)}
+ const p=m.players.find(p=>p.id===e.owner);if(p)p.itemCounters.activeCast=castId;itemHook(m,e,'hit',t,a,slot);}
+export function defensivePassive(m:Match,e:Entity,source:Entity|undefined,before:number,direct:boolean,category:string){const passive=m.catalog.pokemon[e.def].passive;if(passive==='torrent'&&before>.3*e.stats.Vida&&e.hp<=.3*e.stats.Vida&&(e.passive.torrent??0)<=m.tick){buff(m,e,'torrent',4,{Amp:.15});e.passive.torrent=m.tick+ticks(18)}
+ if(passive==='guardiao'&&before>.4*e.stats.Vida&&e.hp<=.4*e.stats.Vida&&(e.passive.guardian??0)<=m.tick){shield(m,e,'guardian',.06*(e.kind==='pillar'?e.hRef:e.stats.Vida)*(e.free?.5:1),3);e.passive.guardian=m.tick+ticks(18)}
+ if(passive==='reacao'&&direct&&(e.passive.reaction??0)<=m.tick){e.passive.reactionReady=m.tick+ticks(4);e.passive.reaction=m.tick+ticks(8)}if(passive==='frenesi')e.dirty=true;
+ itemHook(m,e,'threshold',source,undefined,-1,0,before);if(direct&&(category==='physical'||category==='special'))itemHook(m,e,category,source);}
