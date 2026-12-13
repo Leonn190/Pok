@@ -32,3 +32,5 @@ Após receber autorização explícita para publicação: executar git push -u o
 - LeonServidor: instalador dedicado concluído após reboot, sem upgrade geral; Docker/firewall/watchdog instalados. Verificação operacional e deploy Pok pendentes.
 
 - Arte V2: 33 formas comunitárias licenciadas (30 preservadas + Articuno/Moltres/Ting-Lu), 34 interpretações originais animadas; nenhuma ausência ou substituto geométrico em uso. Auditoria e fontes restritas preservadas em docs/ASSET-AUDIT.json. Escala fixa por forma, pranchas reais em public/assets/reference. Prancha geral inspecionada; cinco formas limitadas pela largura, registradas em VISUAL-SCALE.json.
+
+- Movimento/apresentação: velocidade de terreno compartilhada entre previsão e autoridade; mesma posição prevista para câmera/corpo, reconciliação limitada por colisão, janela remota por cadência, zoom e follow suaves, estados individuais e escala fixa. Input limpo em blur/visibilidade; scroll do HUD não altera zoom. Playtest ainda pendente.
