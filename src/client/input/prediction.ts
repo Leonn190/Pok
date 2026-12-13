@@ -10,7 +10,7 @@ export class MovementPrediction {
  constructor(private grid:Grid){}
  private apply(view:MatchView,input:InputIntent,pos:Vec){const entity=view.entities.find(e=>e.id===view.self.entity);if(!entity?.alive)return pos;
  const locked=entity.effects.some(e=>['stun','root','sleep','freeze'].includes(e.kind));
- if(entity.forced||entity.effects.some(e=>['fear','taunt'].includes(e.kind))||entity.cast&&(entity.cast.geometry.executor==='teleport'||entity.cast.geometry.executor==='dash'&&view.tick>=entity.cast.commit))return pos;
+ if(entity.forced||entity.effects.some(e=>['fear','taunt'].includes(e.kind))||entity.cast&&(entity.cast.geometry.executor==='teleport'||entity.cast.geometry.executor==='dash'&&view.tick>=entity.cast.commit)){this.velocity={x:0,y:0};return pos;}
  const types=catalog.pokemon[entity.def].types,terrain=this.grid.terrain[cell(this.grid,pos)],channel=entity.cast?.geometry.executor==='channel'&&view.tick>=entity.cast.commit;
  this.velocity=movementVelocity(types,terrain,view.self.stats.Vel,locked||channel?{x:0,y:0}:{x:input.x,y:input.y},this.velocity,locked,!!entity.cast&&view.tick<entity.cast.commit);
  let next=sweep(this.grid,pos,add(pos,mul(this.velocity,1/30)),entity.radius,view.team);

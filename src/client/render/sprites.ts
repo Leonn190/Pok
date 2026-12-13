@@ -21,13 +21,13 @@ export function renderBody(b:Body,e:EntityView,entry:AssetEntry,x:number,y:numbe
   if(walk)b.walkPhase+=delta*Math.min(1.7,Math.max(.4,moved/(delta/1000)/100));
   let elapsed=state==='Cast'?Math.max(0,((tick-e.cast!.start)/30*1000)+(now-b.since)%33):state==='Idle'?(now-b.since+e.id*137)%Math.max(1,total):state==='Walk'?b.walkPhase%Math.max(1,total):Math.min(total-1,now-b.since),index=0;
   for(let i=0;i<frames.length;i++){index=i;if(elapsed<frames[i].ms)break;elapsed-=frames[i].ms;}
-  const f=frames[index];if(f)b.sprite.setTexture(anim.image,String(start+index)).setOrigin(f.anchor[0],f.anchor[1]).setScale(scale);
+  const f=frames[index];if(f)b.sprite.setTexture(anim.image,`${f.x}:${f.y}:${f.w}:${f.h}`).setOrigin(f.anchor[0],f.anchor[1]).setScale(scale);
  }else if(b.sprite.scene.textures.exists(entry.fallback)){b.sprite.setTexture(entry.fallback).setOrigin(.5,.9);const src=b.sprite.texture.getSourceImage()as HTMLImageElement;b.sprite.setScale(Math.min(height/src.height,(profile?.maxBodyWidth??40)/src.width));}
  const hover=profile?.hoverHeight??0,bob=hover&&!reduced?Math.sin(now/360+e.id)*1.2:0,life=e.alive?Math.min(1,(now-b.since)/170+.3):Phaser.Math.Clamp(1-(tick-e.deadAt)/9,0,1);
  b.sprite.setPosition(x,y-hover+bob).setDepth(y).setAlpha(life);if(b.hurt>now)b.sprite.setTint(0xffbbbb);else if(b.evolved>now)b.sprite.setTint(0xffefba);else b.sprite.clearTint();
  b.shadow.clear().setDepth(y-2);if(e.alive){const [rx,ry]=profile?.shadow??[18,5];b.shadow.fillStyle(0x111f26,.38).fillEllipse(x,y+3,rx*2,ry*2);}
  const color=e.team===null?0xd9b86c:e.team===team?0x4ca7ff:0xf16b73;b.ring.clear().setDepth(y-1);if(e.alive){b.ring.lineStyle(local?1.5:1,local?0xe8c16b:color,local?.85:.55);if(e.team===null)b.ring.strokePoints([{x:x-e.radius,y},{x,y:y-e.radius*.45},{x:x+e.radius,y},{x,y:y+e.radius*.45}],true);else if(e.team!==team){for(let k=0;k<8;k++)b.ring.beginPath().arc(x,y,e.radius,k*Math.PI/4,k*Math.PI/4+.24).strokePath();}else b.ring.strokeEllipse(x,y+3,e.radius*2,e.radius*.8);}
- const width=e.kind==='pillar'?82:e.kind==='hero'?56:30,barY=y-height-hover-9;b.bar.clear().setDepth(700000+y);if(e.alive&&(e.kind!=='troop'||local||moved>0)){
+ const width=e.kind==='pillar'?82:e.kind==='hero'?56:30,barY=y-height-hover-9;b.bar.clear().setDepth(870000+y);if(e.alive&&(e.kind!=='troop'||local||moved>0)){
   b.bar.fillStyle(0x10151f,.95).fillRect(x-width/2-1,barY-1,width+2,7).fillStyle(e.kind==='hero'?0xa2d795:color).fillRect(x-width/2,barY,width*Math.max(0,e.hp/e.maxHp),5);
   if(e.shield)b.bar.fillStyle(0x99e4ef).fillRect(x-width/2,barY-3,width*Math.min(.5,e.shield/e.maxHp),2);
   if(e.kind==='hero')b.bar.fillStyle(0x89a9ed,.9).fillRect(x-width/2,barY+7,width*e.energy/e.maxEnergy,2);

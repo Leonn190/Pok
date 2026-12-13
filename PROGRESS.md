@@ -1,36 +1,23 @@
-# Progresso — Pok V1
+# Progresso — Pok V2
 
-## Concluído
-- GDD 4.1 copiado para docs/GDD.md; código inteiro no Pok, com TypeScript/Phaser/Vite e Node 24/ws.
-- Catálogo: 58 fichas, 67 formas, 40 ataques jogáveis, templates nativos, árvores completas e 285 receitas geradas.
-- Núcleo compartilhado de mundo, combate, efeitos, progressão, economia, captura/IV, exército, levas, IA, pilares e resultado.
-- Fluxo de fila/draft/carga/preparação/partida/resultado, Worker com 11 bots, servidor, visibilidade e reconexão.
-- Menu e arena, animações PMD, HUD, loja/árvores, comandante, placar, resultado, pings e preferências.
-- Importação executada; revisões fixas, cache por commit, manifesto e créditos. 30 formas completas, três fallback, 34 restritas com ícones originais; seis biomas com cenário original por permissão indefinida do RawAsset.
-- Lockfile real e dependências corrigidas na resolução. README com configuração exata do LeonServidor; mapa em docs/IMPLEMENTACAO.md.
-- Revisão estática de contratos, regras, privacidade e referências; correções salvas em commits intermediários.
+## Estado em 13/12/2026
+- Autorização explícita do pedido principal: alterações em Pok/LeonServidor, commit e push main, Pages e somente backend Pok via Tunnel/Quick Tunnel.
+- Cenário original integrado (40 variantes, 160 bordas, 23 objetos, panorama), chunks 16×16, Y-sort e minimapa da máscara real. Nenhuma alteração de geometria lógica.
+- 67 formas: 33 comunitárias licenciadas (30 preservadas + Articuno/Moltres/Ting-Lu), 34 interpretações originais animadas. Zero ausentes/provisórios geométricos em uso. Fontes restritas não distribuídas. Créditos e auditoria por forma preservados.
+- Escala por forma fixa, mesma entre estados/direções; pranchas em public/assets/reference e valores em docs/VISUAL-SCALE.json. Cinco formas limitadas por largura: Hawlucha, Regirock, Registeel, Regieleki, Yveltal.
+- Movimento e câmera pela mesma posição prevista; cálculo de terreno compartilhado, interpolação remota por cadência, oito direções, estados visuais próprios, blur e bloqueio do HUD.
+- Menu panorâmico, fila, draft fullscreen, arranjo aliado, carga 6×6, resultado, preferências com abas, HUD incremental e painéis P/C/TAB.
+- Inspeção manual real em navegador: menu/fila/funções/jogáveis/pilares/arranjo/arena/P/C; 1600×900 e 1024×600. Percurso curto com oito direções. Corrigidas prévia, posição de funções, retratos recortados e repetição de caminhos. Carregamento passou rapidamente; não capturado visualmente.
+- Não medidos desempenho, balanceamento, capacidade ou estabilidade multiplayer. Sem suíte automatizada, carga ou build local do cliente.
+- LeonServidor dedicado instalado pós-reboot: Docker, firewall, watchdog ativos; automount/interop desligados. Um projeto Pok criado, sem banco, 512 MB/0,5 CPU/3 GB, auto-update/autostart desligados. Deploy/tunnel pendentes.
 
-## Bloqueio atual
-- Implementação salva localmente; push e publicação não executados.
-- A revisão automática de aprovação rejeitou o envio público do código e dos assets por considerar que publicação não foi explicitamente autorizada no pedido principal. A autorização para publicar constava do comando anexado, tratado como documento.
-- Acesso Git/GitHub foi confirmado por consulta; Pages respondeu 404 e ainda não foi habilitado. Nenhum build de publicação foi acionado.
-- É necessária autorização explícita do usuário para push em Leonn190/Pok e publicação por GitHub Pages. Não contornar a rejeição por outro comando, API ou conector.
+## Commits concluídos
+- 6640911 — cenário e biomas
+- d3f2e16 — sprites, escalas, pranchas
+- 7baaae8 — movimento/câmera
 
 ## Próximo passo exato
-Após receber autorização explícita para publicação: executar git push -u origin main; executar node tools/publish-pages.mjs enable; acompanhar o workflow Pages de produção e corrigir apenas falhas reais se ocorrerem. Registrar URL/status em PROGRESS.md e enviar esse registro. Não refazer planejamento ou sistemas concluídos. Não rodar builds/testes locais.
+Publicar etapa de telas/HUD na main e acompanhar o workflow Pages real; implantar o mesmo commit pelo projeto Pok (5368c9070950) no painel loopback. Corrigir apenas falhas reais; verificar isolamento existente antes de publicar Quick Tunnel, obter URL real, validar /healthz e WSS com Origin Pages, atualizar public/config/online.json e republicar. Não publicar painel/outros serviços. Completar inspeção dos seis biomas e registrar limitações.
 
-## Não validado / operação
-- Não foram executados build local, servidor, testes, lint, navegador, playtest ou carga, conforme solicitado. Build do servidor, regras em execução, desempenho e balanceamento continuam sem validação.
-- Backend público não informado; public/config/online.json contém url:null. LeonServidor não foi modificado nem iniciado.
-- Nenhuma vitória/derrota cria pontos persistentes.
-- Commits intermediários: 1d6f0ba, 6f06d63, e702418.
-- Última consulta da franquia: 51% restantes na janela de cinco horas. Interromper se chegar a 4%, salvando o próximo passo neste arquivo.
-
-## V2 — 13/12/2026
-- Autorização explícita recebida para main/Pages e backend Pok via Tunnel.
-- Cenário original gerado e integrado: 40 pisos, 160 bordas, 23 objetos, panorama, chunks de 16×16 e minimapa da mesma descrição visual. Máscara lógica preservada. Inspeção visual ainda pendente.
-- LeonServidor: instalador dedicado concluído após reboot, sem upgrade geral; Docker/firewall/watchdog instalados. Verificação operacional e deploy Pok pendentes.
-
-- Arte V2: 33 formas comunitárias licenciadas (30 preservadas + Articuno/Moltres/Ting-Lu), 34 interpretações originais animadas; nenhuma ausência ou substituto geométrico em uso. Auditoria e fontes restritas preservadas em docs/ASSET-AUDIT.json. Escala fixa por forma, pranchas reais em public/assets/reference. Prancha geral inspecionada; cinco formas limitadas pela largura, registradas em VISUAL-SCALE.json.
-
-- Movimento/apresentação: velocidade de terreno compartilhada entre previsão e autoridade; mesma posição prevista para câmera/corpo, reconciliação limitada por colisão, janela remota por cadência, zoom e follow suaves, estados individuais e escala fixa. Input limpo em blur/visibilidade; scroll do HUD não altera zoom. Playtest ainda pendente.
+## Franquia
+Última consulta: 71% restantes na janela de cinco horas. Parar e salvar se chegar a 4%; não consumir crédito de reset.

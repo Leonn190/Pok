@@ -3,7 +3,7 @@ import {Pixel} from './pixel-art.mjs';
 const root=new URL('../',import.meta.url),out=new URL('public/assets/',root),manifest=JSON.parse(await readFile(new URL('manifest.json',out),'utf8'));
 const tracker=JSON.parse(await readFile(new URL('.cache/pmd/tracker.json',root),'utf8'));
 const audit=[];
-const originalIds=Object.values(manifest.species).filter(e=>!['ok','licensed'].includes(e.status)&&e.source!=='Pok original').map(e=>e.speciesId);
+const originalIds=Object.values(manifest.species).filter(e=>!['ok','licensed'].includes(e.status)).map(e=>e.speciesId);
 function creature(id,dir,phase,action){
  const p=new Pixel(96,96),outline='202a36',sx=[0,-1,-1,-1,0,1,1,1][dir],back=dir>=3&&dir<=5,walk=action==='Walk',step=walk?[0,2,0,-2][phase]:0,bob=action==='Idle'?(phase===2?-1:0):walk?Math.abs(step)*-.5:action==='Attack'?-2:1;
  const E=(x,y,rx,ry,c,hi)=>{p.ellipse(x,y+bob,rx+1,ry+1,outline);p.ellipse(x,y+bob,rx,ry,c);if(hi)p.ellipse(x-rx*.18,y-ry*.24+bob,rx*.72,ry*.56,hi);};
@@ -69,7 +69,7 @@ function creature(id,dir,phase,action){
  return p;
 }
 for(const id of originalIds){
- const prev=manifest.species[id],candidates=[];function scan(v,path){if(!v)return;candidates.push({path,name:v.name,spriteCredit:v.sprite_credit,files:Object.keys(v.sprite_files??{}).length});for(const[k,s]of Object.entries(v.subgroups??{}))scan(s,path+'/'+k);}scan(tracker[prev.nationalId],prev.nationalId);
+ const current=manifest.species[id],prev=current.restrictedSource?{...current.restrictedSource,speciesId:id,nationalId:Object.keys(tracker).find(k=>tracker[k].name.toLowerCase().replaceAll(' ','-')===id)}:current,candidates=[];function scan(v,path){if(!v)return;candidates.push({path,name:v.name,spriteCredit:v.sprite_credit,files:Object.keys(v.sprite_files??{}).length});for(const[k,s]of Object.entries(v.subgroups??{}))scan(s,path+'/'+k);}scan(tracker[prev.nationalId],prev.nationalId);
  audit.push({id,previousStatus:prev.status,candidates,decision:'New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced.'});
  const dir=`pokemon/${id}/`;await mkdir(new URL(dir,out),{recursive:true});const sheet=new Pixel(96*16,96*8),animations={};
  for(const [ai,name]of ['Idle','Walk','Attack','Hurt'].entries()){

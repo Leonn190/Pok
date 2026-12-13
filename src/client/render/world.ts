@@ -24,7 +24,7 @@ export class WorldRenderer {
  for(let cy=0;cy<g.height;cy+=16)for(let cx=0;cx<g.width;cx+=16){const rt=s.add.renderTexture(cx*32,cy*32,Math.min(16,g.width-cx)*32,Math.min(16,g.height-cy)*32).setOrigin(0).setDepth(-100);rt.beginDraw();for(let y=cy;y<Math.min(cy+16,g.height);y++)for(let x=cx;x<Math.min(cx+16,g.width);x++){const c=this.cells[y*g.width+x],type=c.wall?7:c.type,xx=(x-cx)*32+16,yy=(y-cy)*32+16;brush.setFrame(c.variant*10+type);rt.batchDraw(brush,xx,yy);if(c.mask!==15){edge.setFrame(c.mask*10+type);rt.batchDraw(edge,xx,yy)}}rt.endDraw();this.chunks.push(rt);}
  brush.destroy();edge.destroy();const ground=s.add.graphics().setDepth(-80);
  for(let i=0;i<this.cells.length;i++){const c=this.cells[i],x=i%g.width,y=Math.floor(i/g.width),p=point(x,y),h=hash(x,y);
-  if(c.path){ground.fillStyle(c.type===2?0x9caaab:c.type===3?0x9ebbc8:c.type===0||c.type===8?0x9c8b61:0xe1c792,.35);ground.fillEllipse(p.x,p.y,33+h%13,18+(h>>>5)%8);}
+  if(c.path){ground.fillStyle(c.type===2?0x9caaab:c.type===3?0x9ebbc8:c.type===0||c.type===8?0x9c8b61:0xe1c792,c.type===2?.08:.23);ground.fillRect(x*32,y*32,32,32);if(h%5===0)ground.lineStyle(1,0xd2d2ac,.16).lineBetween(p.x-7,p.y,p.x+7,p.y-2);}
   if(c.bush){this.object('bush',p.x,p.y+16,.38,true);continue;}
   if(c.wall){const adjacentFree=[[0,-1],[1,0],[0,1],[-1,0]].some(([dx,dy])=>{const xx=x+dx,yy=y+dy;return xx>=0&&yy>=0&&xx<g.width&&yy<g.height&&!g.wall[yy*g.width+xx]});if(adjacentFree)this.object(c.type===3||c.type===4?'ice-rock':c.type===1?'sandstone':'cliff',p.x,p.y+16,.43);else if(h%4===0)this.object(y<29?'pine':y>73?'coast-rock':y>50?'tree':'sandstone',p.x,p.y+16,.65);continue;}
   // Tall scenery belongs only on solid cells. Walkable decoration stays flat.
