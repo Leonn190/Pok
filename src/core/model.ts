@@ -25,7 +25,7 @@ export interface Catalog {version:string;pokemon:Record<string,PokemonDef>;attac
 export interface AttackState {id:string;stage:number;path:string;mastery:boolean;ready:number;lastCd:number}
 export interface Effect {id:number;kind:EffectId;source:number;attack:string;end:number;next:number;power:number;stats?:Partial<Stats>;relative?:Partial<Stats>;offense?:Stats;weather?:Weather;origin?:Vec}
 export interface Shield {id:number;source:string;kind:'physical'|'special'|'universal';amount:number;end:number}
-export interface Cast {id:number;attack:AttackDef;slot:number;aim:Vec;origin:Vec;direction:Vec;commit:number;end:number;committed:boolean;offense:Stats;weather:Weather;hit:Set<number>;start:number;boost:number;finished?:boolean;drained?:boolean}
+export interface Cast {id:number;attack:AttackDef;slot:number;aim:Vec;origin:Vec;direction:Vec;commit:number;end:number;committed:boolean;offense:Stats;weather:Weather;hit:Set<number>;start:number;boost:number;finished?:boolean;drained?:boolean;travelled?:number}
 export interface Impact {source:number;target:number;cast:Cast;scale:number;periodic:boolean}
 export interface InputIntent {x:number;y:number;aim:Vec;buttons:number;pressed:number;seq:number;tick:number}
 export interface Entity {
@@ -40,11 +40,11 @@ export interface Capture {id:number;def:string;level:number;iv:number;legend:boo
 export interface Team {id:TeamId;pillars:string[];layout:string[];fallen:boolean[];spawnAt:number[];reserve:Capture[];autoSend:boolean;visible:Set<number>;seen:Record<number,{def:string;pos:Vec;tick:number;slot?:number}>;commander:string}
 export interface GameEvent {id:number;tick:number;type:'cast'|'damage'|'heal'|'shield'|'death'|'capture'|'lost-capture'|'wave'|'legend'|'warning'|'pillar'|'segment'|'ping'|'evolve';pos:Vec;team?:TeamId;source?:number;target?:number;amount?:number;text?:string;attack?:string;global?:boolean}
 export interface Projectile {id:number;cast:Cast;source:number;team:TeamId|null;pos:Vec;previous:Vec;direction:Vec;remaining:number;hits:number[]}
-export interface Zone {id:number;cast:Cast;source:number;team:TeamId|null;pos:Vec;end:number;next:number}
+export interface Zone {pulses:number;id:number;cast:Cast;source:number;team:TeamId|null;pos:Vec;end:number;next:number}
 export interface Climate {id:number;pos:Vec;radius:number;weather:Weather;end:number}
 export interface PendingSpawn {def:string;team:TeamId;lane:Lane;capture?:number;level:number;iv?:number;legend:boolean;free:boolean;wave:number}
 export interface Camp {def:string;pos:Vec;respawn:number;entity:number}
 export interface Grid {width:number;height:number;tile:number;wall:Uint8Array;terrain:Terrain[];bush:Int16Array;weather:Weather[]}
-export interface Match {catalog:Catalog;tick:number;phase:'preparation'|'playing'|'result';seed:number;rng:Record<string,number>;nextId:number;entities:Map<number,Entity>;players:Player[];teams:[Team,Team];grid:Grid;projectiles:Projectile[];zones:Zone[];climates:Climate[];camps:Camp[];pending:PendingSpawn[];events:GameEvent[];eventId:number;commands:{player:string;command:GameCommand}[];results:{player:string;seq:number;error:string|null}[];legendDecks:Record<Lane,string[]>;legendIndex:Record<Lane,number>;winner:TeamId|'draw'|'abandoned'|null;spatial:Map<string,number[]>;preparationEnd:number;navigationBudget:number;visibilityCells:[Uint8Array,Uint8Array]}
+export interface Match {catalog:Catalog;tick:number;phase:'preparation'|'playing'|'result';seed:number;rng:Record<string,number>;nextId:number;entities:Map<number,Entity>;players:Player[];teams:[Team,Team];grid:Grid;projectiles:Projectile[];zones:Zone[];climates:Climate[];camps:Camp[];pending:PendingSpawn[];events:GameEvent[];eventId:number;commands:{player:string;command:GameCommand}[];results:{player:string;seq:number;error:string|null}[];legendDecks:Record<Lane,string[]>;legendIndex:Record<Lane,number>;winner:TeamId|'draw'|'abandoned'|null;spatial:Map<string,number[]>;preparationEnd:number;navigationBudget:number;visibilityCells:[Uint8Array,Uint8Array];visibilityDirty:boolean}
 export type Action = {kind:'upgrade';slot:number;choice:string}|{kind:'buy';item:string}|{kind:'sell';slot:number}|{kind:'fuse'|'swap';from:number;to:number}|{kind:'reserveAssign';ids:number[];lane:Lane|null}|{kind:'reserveRelease';id:number;confirm:boolean}|{kind:'autoSend';enabled:boolean}|{kind:'recall'|'cancel'|'leave'}|{kind:'ping';pos:Vec;ping:'attack'|'retreat'|'help'|'defend'|'wild'};
 export type GameCommand = {type:'input';input:InputIntent}|{type:'action';action:Action;seq:number};

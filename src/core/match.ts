@@ -17,7 +17,7 @@ import {controllers,controlledByBot} from './ai/controllers.js';
 import {emit} from './events.js';
 export interface MatchConfig {seed:number;players:Player[];layouts:[string[],string[]]}
 export function createMatch(config:MatchConfig,catalog:Catalog):Match {const team=(id:TeamId):Team=>({id,pillars:[...config.layouts[id]],layout:[...config.layouts[id]],fallen:Array(7).fill(false),spawnAt:[0,Infinity,0,Infinity,0,Infinity,Infinity],reserve:[],autoSend:false,visible:new Set(),seen:{},commander:config.players.find(p=>p.team===id&&p.role==='jungle-top')!.id});
- const m:Match={catalog,tick:-ticks(15),phase:'preparation',seed:config.seed||1,rng:{},nextId:1,entities:new Map(),players:config.players,teams:[team(0),team(1)],grid:generateGrid(),projectiles:[],zones:[],climates:[],camps:[],pending:[],events:[],eventId:0,commands:[],results:[],legendDecks:{top:[],mid:[],bot:[]},legendIndex:{top:0,mid:0,bot:0},winner:null,spatial:new Map(),preparationEnd:0,navigationBudget:8,visibilityCells:[new Uint8Array(18000),new Uint8Array(18000)]};
+ const m:Match={catalog,tick:-ticks(15),phase:'preparation',seed:config.seed||1,rng:{},nextId:1,entities:new Map(),players:config.players,teams:[team(0),team(1)],grid:generateGrid(),projectiles:[],zones:[],climates:[],camps:[],pending:[],events:[],eventId:0,commands:[],results:[],legendDecks:{top:[],mid:[],bot:[]},legendIndex:{top:0,mid:0,bot:0},winner:null,spatial:new Map(),preparationEnd:0,navigationBudget:8,visibilityDirty:false,visibilityCells:[new Uint8Array(18000),new Uint8Array(18000)]};
  for(const lane of ['top','mid','bot']as const)m.legendDecks[lane]=shuffle(Object.values(catalog.pokemon).filter(p=>p.kind==='wild'&&p.region===lane).map(p=>p.id),m,'spawn');
  for(const p of m.players){const initial=base(p.team),pos=findSpawn(m,initial,{P:11,M:16,G:23,XL:32}[catalog.pokemon[p.hero].size],p.team)??initial;const e=spawn(m,p.hero,'hero',p.team,pos,{owner:p.id,lane:p.role==='top'?'top':p.role==='bot'?'bot':'mid'});p.entity=e.id;p.lastSeen=m.tick;rebuildSpatial(m)}
  // Initial pillars and camps exist during preparation, with all combat frozen.
@@ -37,7 +37,7 @@ function upkeep(m:Match){for(const e of m.entities.values()){expire(m,e);if(!e.a
  if(m.phase==='playing')for(const p of m.players)gain(m,p,.75*DT,2*DT);
 }
 export function step(m:Match){if(m.phase==='result')return;m.navigationBudget=8;commands(m);if(m.tick===0){m.phase='playing';for(const e of m.entities.values())if(e.kind==='hero'){e.hp=e.stats.Vida;e.energy=e.stats.Ene}}upkeep(m);if(m.phase==='playing')respawns(m);controllers(m);movement(m);if(m.phase==='playing'){casts(m);resolveImpacts(m);deaths(m);if(m.tick>0&&m.tick%ticks(20)===0)waves(m);spawnPillars(m);legendaryEvents(m);pendingSpawns(m);const fallen=m.teams.map(t=>t.fallen[6]);if(fallen[0]||fallen[1]){m.winner=fallen[0]&&fallen[1]?'draw':fallen[0]?1:0;m.phase='result'}}
- rebuildSpatial(m);if(m.tick%3===0)vision(m);
+ rebuildSpatial(m);if(m.tick%3===0||m.visibilityDirty){vision(m);m.visibilityDirty=false}
  // Keep dead sources while projectiles/effects still reference them, then release.
  for(const [id,e]of m.entities)if(!e.alive&&e.kind!=='hero'&&e.kind!=='pillar'&&m.tick-e.deadAt>ticks(15)&&!m.projectiles.some(p=>p.source===id)&&!m.zones.some(z=>z.source===id)&&![...m.entities.values()].some(t=>t.effects.some(s=>s.source===id)))m.entities.delete(id);
  if(m.phase!=='result')m.tick++;

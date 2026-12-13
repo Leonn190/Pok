@@ -4,8 +4,12 @@ const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&
 const finite=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v);
 const integer=(v:unknown,a=0,b=2147483647)=>finite(v)&&Number.isInteger(v)&&v>=a&&v<=b;
 const string=(v:unknown,n=64)=>typeof v==='string'&&v.length>0&&v.length<=n;
-const position=(v:unknown)=>object(v)&&finite(v.x)&&finite(v.y)&&v.x>=0&&v.x<=5760&&v.y>=0&&v.y<=3200;
+const only=(v:Record<string,unknown>,keys:string[])=>Object.keys(v).every(k=>keys.includes(k));
+const envelopes:Record<string,string[]>={hello:['protocolVersion','contentVersion','requestId'],joinQueue:['requestId'],cancelQueue:['requestId'],resume:['token','requestId'],ping:['nonce'],pong:['nonce'],input:['input'],chooseRole:['seq','role'],pickHero:['seq','id'],pickPillar:['seq','id'],arrangePillar:['seq','id','slot'],ready:['seq'],action:['seq','action']};
+const actions:Record<string,string[]>={upgrade:['slot','choice'],buy:['item'],sell:['slot'],fuse:['from','to'],swap:['from','to'],reserveAssign:['ids','lane'],reserveRelease:['id','confirm'],autoSend:['enabled'],recall:[],cancel:[],leave:[],ping:['pos','ping']};
+const position=(v:unknown)=>object(v)&&only(v,['x','y'])&&finite(v.x)&&finite(v.y)&&v.x>=0&&v.x<=5760&&v.y>=0&&v.y<=3200;
 export function decode(value:unknown):ClientMessage|null {let v:unknown=value;if(typeof v==='string'){if(v.length>8192)return null;try{v=JSON.parse(v)}catch{return null}}if(!object(v)||!string(v.type,24))return null;let valid=false;
+ const messageType=v.type as string;if(!Object.hasOwn(envelopes,messageType)||!only(v,['type',...envelopes[messageType]]))return null;if(v.type==='input'&&object(v.input)&&!only(v.input,['x','y','aim','buttons','pressed','seq','tick']))return null;if(v.type==='action'&&object(v.action)){const kind=v.action.kind;if(typeof kind!=='string'||!Object.hasOwn(actions,kind)||!only(v.action,['kind',...actions[kind]]))return null;}
  switch(v.type){case'hello':valid=integer(v.protocolVersion,1,1000)&&string(v.contentVersion)&&string(v.requestId);break;case'joinQueue':case'cancelQueue':valid=string(v.requestId);break;case'resume':valid=string(v.token,128)&&string(v.requestId);break;case'ping':case'pong':valid=integer(v.nonce);break;
  case'input':{const i=v.input;valid=object(i)&&finite(i.x)&&finite(i.y)&&Math.abs(i.x)<=1&&Math.abs(i.y)<=1&&position(i.aim)&&integer(i.buttons,0,15)&&integer(i.pressed,0,15)&&integer(i.seq)&&integer(i.tick,-10000);break}
  case'chooseRole':valid=integer(v.seq)&&ROLES.includes(v.role as never);break;case'pickHero':case'pickPillar':valid=integer(v.seq)&&string(v.id);break;case'arrangePillar':valid=integer(v.seq)&&string(v.id)&&integer(v.slot,0,6);break;case'ready':valid=integer(v.seq);break;

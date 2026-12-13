@@ -1,0 +1,11 @@
+// Operação de publicação real, nunca build/preview local. Não imprime credenciais.
+import {execFileSync} from 'node:child_process';
+const repository='Leonn190/Pok';
+let token=process.env.GH_TOKEN||process.env.GITHUB_TOKEN;
+if(!token){try{const answer=execFileSync('git',['credential','fill'],{input:'protocol=https\nhost=github.com\n\n',encoding:'utf8',stdio:['pipe','pipe','pipe'],env:{...process.env,GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'never'}});token=answer.split(/\r?\n/).find(l=>l.startsWith('password='))?.slice(9)}catch{}}
+if(!token){console.log(JSON.stringify({blocked:'Credencial GitHub indisponível no gerenciador Git. Nenhum token foi gravado no projeto.'}));process.exit(2)}
+async function api(path,method='GET',body){const response=await fetch(`https://api.github.com/repos/${repository}${path}`,{method,headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json','User-Agent':'Pok-Pages-publisher'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(20000)});const data=response.status===204?{}:await response.json();return{status:response.status,data}}
+const command=process.argv[2]??'status';let pages=await api('/pages');
+if(command==='enable'){if(pages.status===404)pages=await api('/pages','POST',{build_type:'workflow'});else if(pages.status===200&&pages.data.build_type!=='workflow')pages=await api('/pages','PUT',{build_type:'workflow'});if(pages.status<200||pages.status>=300){console.log(JSON.stringify({blocked:'Configuração do GitHub Pages',status:pages.status,message:pages.data.message}));process.exit(2)}}
+if(command==='dispatch'){const result=await api('/actions/workflows/pages.yml/dispatches','POST',{ref:'main'});console.log(JSON.stringify({dispatch:result.status,message:result.data.message}));if(result.status!==204)process.exitCode=2;}
+const runs=await api('/actions/workflows/pages.yml/runs?per_page=5');console.log(JSON.stringify({pages:{status:pages.status,url:pages.data.html_url,buildType:pages.data.build_type,state:pages.data.status,message:pages.status!==200?pages.data.message:undefined},runs:runs.data.workflow_runs?.map(r=>({id:r.id,head:r.head_sha,status:r.status,conclusion:r.conclusion,url:r.html_url,event:r.event}))??[],workflowStatus:runs.status}));
