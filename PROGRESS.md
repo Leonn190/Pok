@@ -25,3 +25,8 @@ Após receber autorização explícita para publicação: executar git push -u o
 - Nenhuma vitória/derrota cria pontos persistentes.
 - Commits intermediários: 1d6f0ba, 6f06d63, e702418.
 - Última consulta da franquia: 51% restantes na janela de cinco horas. Interromper se chegar a 4%, salvando o próximo passo neste arquivo.
+
+## V2 — 13/12/2026
+- Autorização explícita recebida para main/Pages e backend Pok via Tunnel.
+- Cenário original gerado e integrado: 40 pisos, 160 bordas, 23 objetos, panorama, chunks de 16×16 e minimapa da mesma descrição visual. Máscara lógica preservada. Inspeção visual ainda pendente.
+- LeonServidor: instalador dedicado concluído após reboot, sem upgrade geral; Docker/firewall/watchdog instalados. Verificação operacional e deploy Pok pendentes.
