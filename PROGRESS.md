@@ -18,6 +18,9 @@
 - 26ad57e — telas/HUD, publicado
 - 710cdd3 — correção de registro do artefato Pages; workflow 49148625051 concluído com sucesso
 - 9019017 — integração/ajustes finais; implantado no LeonServidor, isolamento/healthcheck passaram e zero reinícios observados
+- c2eb31e — hostname final do Quick Tunnel no Pages; workflow 49150120760 concluído com sucesso
+- d02db86 — opacidade estável entre Idle/Walk; workflow 49150270357 concluído com sucesso
+- c53bd4e — retratos dos heróis visíveis e glifos de objetivos no minimapa; workflow 49151333473 concluído com sucesso
 
 ## Estado operacional final
 - Projeto Pok rodando no backend commit 90190176859f49240ea3d283c3cf1fbb50aff043.
@@ -27,9 +30,18 @@
 - Escape físico interrompeu Computer Use no encerramento; nenhuma nova ação de interface depois disso. Sem confirmação visual final do Pages conectado ou ensaio de dois clientes.
 
 ## Próximo passo exato
-Enviar a renovação do endpoint/documentação na main e acompanhar o último workflow Pages até sucesso; conferir por HTTP que /Pok/config/online.json serve o host acima. Encerrar o preview de desenvolvimento local. Qualquer nova inspeção de interface fica para após o usuário retomar Computer Use.
+Nenhum bloqueio de instalação, push, backend, WSS ou Pages restante. Cliente publicado c53bd4eed38f85754c4f035b6e3d39ee4470378f, workflow https://github.com/Leonn190/Pok/actions/runs/49151333473 (success). Backend 9019017 contém exatamente o mesmo núcleo/servidor/protocolo/conteúdo/dependências da main; os commits posteriores são do cliente/configuração/documentação.
+
+A próxima verificação de interface exige retomar Computer Use após a interrupção por Escape: confirmar indicação online no Pages, observar dois clientes na mesma fila e fazer playtest de gelo/lama/evolução. Não executar nova instalação, suite de testes, carga ou redeploy apenas por documentação. Se o Quick Tunnel mudar, seguir docs/LEONSERVIDOR-POK.md.
 
 ## Franquia
-Última consulta: 54% restantes na janela de cinco horas. Parar e salvar se chegar a 4%; não consumir crédito de reset.
+Última consulta: 29% restantes na janela de cinco horas. Parar e salvar se chegar a 4%; não consumir crédito de reset.
 
 - Seis biomas inspecionados pelo WorldRenderer real em página temporária local; cenário ajustado após observação. Não foi playtest de gelo/lama. Sem arte conceitual apresentada como screenshot.
+
+## Evidências de encerramento
+- Pages /Pok/: HTTP 200. /Pok/config/online.json: HTTP 200 com wss://glory-domains-ceramic-wise.trycloudflare.com/ws. Panorama publicado: HTTP 200 image/png.
+- Preview Vite encerrado. Nenhum build local do cliente, suíte automatizada, carga, banco ou acesso à rede doméstica.
+- Ajustes finais de opacidade/retratos do minimapa receberam validação de tipos/build no workflow; sem nova inspeção visual após o Escape.
+
+- Encerramento: instalação/deploy/Pages concluídos; registro final enviado por commit de documentação com [skip ci], evitando um novo build sem mudança de produto. Working tree deve ficar limpa.

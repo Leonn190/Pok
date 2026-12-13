@@ -27,3 +27,11 @@ Uma verificação inicial de TypeScript encontrou dois erros concretos, corrigid
 O primeiro deploy foi corrigido para o retorno vazio do Docker 29; o seguinte detectou o hardlink interno legítimo do esbuild. A cópia passou a verificar integralmente os vínculos internos e produzir arquivos independentes, continuando a recusar vínculos externos. As verificações de runtime/firewall/mounts não foram afrouxadas.
 
 Sem teste de carga, ataques simulados, rede doméstica, banco, persistência ou medição de estabilidade/capacidade multiplayer. O endereço trycloudflare é temporário. O uso do computador foi interrompido pelo Escape físico durante o encerramento. Não houve nova ação na interface depois disso; a confirmação visual final no Pages e a observação de dois clientes não foram feitas. O endpoint final foi conferido por HTTP/WS após o redeploy.
+
+## Publicação e encerramento
+
+Backend final: 90190176859f49240ea3d283c3cf1fbb50aff043, running/available, zero reinícios observados. /healthz e WSS foram conferidos de novo no hostname glory-domains-ceramic-wise.trycloudflare.com. O Pages e seu online.json responderam 200 com o mesmo endereço; panorama publicado respondeu 200 image/png.
+
+Os workflows 49149878993 (9019017), 49150120760 (c2eb31e) e 49150270357 (d02db86) concluíram com sucesso. A última publicação c53bd4eed38f85754c4f035b6e3d39ee4470378f concluiu com sucesso no workflow 49151333473. O preview local foi encerrado. Nenhuma interação de interface depois do Escape; os ajustes finais do minimapa/opacidade não receberam nova inspeção visual.
+
+A comparação estática confirmou que núcleo, servidor, sessão, protocolo, conteúdo, dependências e comando de build do servidor não mudaram entre o backend implantado 9019017 e a main final. Não é necessário recriar o backend/Tunnel para os commits posteriores de cliente/configuração/documentação.
