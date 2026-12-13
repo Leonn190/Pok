@@ -78,3 +78,11 @@ Desenhos originais de criaturas: Pok / Codex, CC BY-NC 4.0 apenas sobre a nova a
 Fontes CHUNSOFT e recolorações de procedência indefinida NÃO redistribuídas. Ver docs/ASSET-AUDIT.json para fontes restritas substituídas.
 RawAsset: revisão cc5fed660939e64c0d5ea7b2379e1a656da5c701; permissão individual dos tiles não estabelecida. Nenhum tile RawAsset usado.
 Nomes e desenhos dos personagens Pokémon pertencem aos respectivos titulares. Projeto de fã não comercial sem afiliação ou endosso.
+
+<!-- PMD-LOCAL-IMPORT -->
+
+## Importação PMD local
+
+Revisão 1ba5fbb107f61b1b099915313bea08bbf5a04957. Sprites sem permissão confirmada ficam somente no cache local ignorado; não integram o Pages. Os sprites públicos anteriores continuam como fallback nesses casos.
+- Retrato **wo-chien**: local-only; Emmuffin; Redistribution not independently confirmed; local only. https://github.com/PMDCollab/SpriteCollab/blob/1ba5fbb107f61b1b099915313bea08bbf5a04957/portrait/1001/Normal.png
+- Retrato **chien-pao**: published; Emmuffin; CC BY-NC 4.0; latest per-author grant in original credits. https://github.com/PMDCollab/SpriteCollab/blob/1ba5fbb107f61b1b099915313bea08bbf5a04957/portrait/1002/Normal.png
