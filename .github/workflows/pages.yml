@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -29,6 +30,21 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/client
+      - name: Aguardar registro do artefato
+        env:
+          PAGES_API_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          const url = `https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}/artifacts?name=github-pages`;
+          for (let attempt = 0; attempt < 15; attempt++) {
+            const response = await fetch(url, {headers: {Authorization: `Bearer ${process.env.PAGES_API_TOKEN}`, Accept: 'application/vnd.github+json'}});
+            if (!response.ok) throw Error(`Artifact API: HTTP ${response.status}`);
+            const data = await response.json();
+            if (data.artifacts?.some(a => a.name === 'github-pages' && !a.expired)) process.exit(0);
+            await new Promise(resolve => setTimeout(resolve, 2000));
+          }
+          throw Error('Artefato Pages ainda não registrado na API após 30s');
+          NODE
       - name: Publicar
         id: deploy
         uses: actions/deploy-pages@v4
