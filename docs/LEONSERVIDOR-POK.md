@@ -2,9 +2,9 @@
 
 Frontend: https://leonn190.github.io/Pok/
 
-Backend temporário: https://asp-names-eddie-recycling.trycloudflare.com
+Backend temporário: https://glory-domains-ceramic-wise.trycloudflare.com
 
-WebSocket: `wss://asp-names-eddie-recycling.trycloudflare.com/ws`
+WebSocket: `wss://glory-domains-ceramic-wise.trycloudflare.com/ws`
 
 ## Instalação e projeto
 

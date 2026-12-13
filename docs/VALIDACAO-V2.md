@@ -26,4 +26,4 @@ Uma verificação inicial de TypeScript encontrou dois erros concretos, corrigid
 
 O primeiro deploy foi corrigido para o retorno vazio do Docker 29; o seguinte detectou o hardlink interno legítimo do esbuild. A cópia passou a verificar integralmente os vínculos internos e produzir arquivos independentes, continuando a recusar vínculos externos. As verificações de runtime/firewall/mounts não foram afrouxadas.
 
-Sem teste de carga, ataques simulados, rede doméstica, banco, persistência ou medição de estabilidade/capacidade multiplayer. O endereço trycloudflare é temporário. A confirmação do cliente Pages com endpoint e observação de duas filas será registrada em PROGRESS.md após a publicação do vínculo.
+Sem teste de carga, ataques simulados, rede doméstica, banco, persistência ou medição de estabilidade/capacidade multiplayer. O endereço trycloudflare é temporário. O uso do computador foi interrompido pelo Escape físico durante o encerramento. Não houve nova ação na interface depois disso; a confirmação visual final no Pages e a observação de dois clientes não foram feitas. O endpoint final foi conferido por HTTP/WS após o redeploy.
