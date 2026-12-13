@@ -1,0 +1,2499 @@
+{
+  "revision": "d05c0e2f38d89a44f27050bec6f9b40140dbfd9c",
+  "originals": [
+    {
+      "id": "munchlax",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0446",
+          "name": "Munchlax",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 35
+        },
+        {
+          "path": "0446/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0446/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!200385851069300736>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 35
+        },
+        {
+          "path": "0446/0001",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!306213523057410048>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 35
+        },
+        {
+          "path": "0446/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "snorlax",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0143",
+          "name": "Snorlax",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0143/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0143/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!200385851069300736>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0143/0001",
+          "name": "Gigantamax",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0143/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0143/0002",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0143/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "mewtwo",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0150",
+          "name": "Mewtwo",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [
+              "<@!702275233125630042>"
+            ],
+            "total": 2
+          },
+          "files": 37
+        },
+        {
+          "path": "0150/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0150/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!200385851069300736>",
+            "secondary": [
+              "<@!702275233125630042>"
+            ],
+            "total": 2
+          },
+          "files": 37
+        },
+        {
+          "path": "0150/0001",
+          "name": "Mega_X",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0150/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0150/0002",
+          "name": "Mega_Y",
+          "spriteCredit": {
+            "primary": "<@!702275233125630042>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 12
+        },
+        {
+          "path": "0150/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!593113130213572610>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 12
+        },
+        {
+          "path": "0150/0003",
+          "name": "Shadow",
+          "spriteCredit": {
+            "primary": "<@!157796074457661440>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0150/0003/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0150/0004",
+          "name": "Shadow_Mega_X",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0150/0004/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0150/0005",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0150/0005/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "regirock",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0377",
+          "name": "Regirock",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0377/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0377/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!95638225439166464>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0377/0001",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!350050109741858829>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0377/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "regice",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0378",
+          "name": "Regice",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0378/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0378/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!234720295292895232>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0378/0001",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0378/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "registeel",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0379",
+          "name": "Registeel",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0379/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0379/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!117780585635643396>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0379/0001",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!350050109741858829>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0379/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "regigigas",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0486",
+          "name": "Regigigas",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0486/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0486/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!593113130213572610>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0486/0001",
+          "name": "Beta",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0486/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0486/0002",
+          "name": "Cutscene",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 19
+        },
+        {
+          "path": "0486/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!593113130213572610>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 19
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "wo-chien",
+      "previousStatus": "fallback",
+      "candidates": [],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "chien-pao",
+      "previousStatus": "fallback",
+      "candidates": [],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "zapdos",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0145",
+          "name": "Zapdos",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0145/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0145/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0145/0001",
+          "name": "Galar",
+          "spriteCredit": {
+            "primary": "JHONY_REX",
+            "secondary": [
+              "<@!330751862590406656>"
+            ],
+            "total": 2
+          },
+          "files": 14
+        },
+        {
+          "path": "0145/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!593113130213572610>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0145/0002",
+          "name": "Cutscene",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 16
+        },
+        {
+          "path": "0145/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [
+              "<@!200385851069300736>"
+            ],
+            "total": 2
+          },
+          "files": 16
+        },
+        {
+          "path": "0145/0003",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!1038631037284126741>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0145/0003/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "latios",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0381",
+          "name": "Latios",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0381/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0381/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!162389028061052928>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0381/0001",
+          "name": "Mega",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 16
+        },
+        {
+          "path": "0381/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 16
+        },
+        {
+          "path": "0381/0002",
+          "name": "Cutscene",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 23
+        },
+        {
+          "path": "0381/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!162389028061052928>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 23
+        },
+        {
+          "path": "0381/0003",
+          "name": "Alternate",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0381/0003/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "latias",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0380",
+          "name": "Latias",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [
+              "<@!356635814668664832>"
+            ],
+            "total": 2
+          },
+          "files": 37
+        },
+        {
+          "path": "0380/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0380/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 37
+        },
+        {
+          "path": "0380/0001",
+          "name": "Mega",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 16
+        },
+        {
+          "path": "0380/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 16
+        },
+        {
+          "path": "0380/0002",
+          "name": "Cutscene",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 18
+        },
+        {
+          "path": "0380/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!162389028061052928>",
+            "secondary": [
+              "<@!356635814668664832>"
+            ],
+            "total": 2
+          },
+          "files": 40
+        },
+        {
+          "path": "0380/0003",
+          "name": "Alternate",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0380/0003/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "rayquaza",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0384",
+          "name": "Rayquaza",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0384/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0384/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!232091727094218752>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0384/0001",
+          "name": "Mega",
+          "spriteCredit": {
+            "primary": "<@!276369635304275968>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 11
+        },
+        {
+          "path": "0384/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!276369635304275968>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 11
+        },
+        {
+          "path": "0384/0002",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!350050109741858829>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0384/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0384/0003",
+          "name": "Alternate",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0384/0003/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "palkia",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0484",
+          "name": "Palkia",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0484/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0484/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!593113130213572610>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0484/0001",
+          "name": "Origin",
+          "spriteCredit": {
+            "primary": "<@!544245909639397378>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 12
+        },
+        {
+          "path": "0484/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 12
+        },
+        {
+          "path": "0484/0002",
+          "name": "Cutscene",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 18
+        },
+        {
+          "path": "0484/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!593113130213572610>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 18
+        },
+        {
+          "path": "0484/0003",
+          "name": "Alternate",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0484/0003/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "dialga",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0483",
+          "name": "Dialga",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0483/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0483/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!200318546750865418>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0483/0001",
+          "name": "Origin",
+          "spriteCredit": {
+            "primary": "<@!544245909639397378>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0483/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0483/0002",
+          "name": "Primal",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 22
+        },
+        {
+          "path": "0483/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0483/0003",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!576876006636519434>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0483/0003/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0483/0004",
+          "name": "Alternate",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0483/0004/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0483/0005",
+          "name": "Cutscene",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 18
+        },
+        {
+          "path": "0483/0005/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!200318546750865418>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 18
+        },
+        {
+          "path": "0483/0006",
+          "name": "Cutscene_Altcolor",
+          "spriteCredit": {
+            "primary": "<@!576876006636519434>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 18
+        },
+        {
+          "path": "0483/0006/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "giratina",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0487",
+          "name": "Giratina",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0487/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0487/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!350050109741858829>",
+            "secondary": [
+              "<@!356635814668664832>"
+            ],
+            "total": 2
+          },
+          "files": 13
+        },
+        {
+          "path": "0487/0001",
+          "name": "Origin",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0487/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0487/0002",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!350050109741858829>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0487/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!350050109741858829>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0487/0003",
+          "name": "Origin_Alternate",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0487/0003/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!276949114212712449>",
+            "secondary": [
+              "<@!117780585635643396>"
+            ],
+            "total": 2
+          },
+          "files": 13
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "groudon",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0383",
+          "name": "Groudon",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0383/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0383/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!232091727094218752>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0383/0001",
+          "name": "Primal",
+          "spriteCredit": {
+            "primary": "<@!544245909639397378>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0383/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!168414649039978496>",
+            "secondary": [
+              "<@!350050109741858829>"
+            ],
+            "total": 2
+          },
+          "files": 14
+        },
+        {
+          "path": "0383/0002",
+          "name": "Cutscene",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 20
+        },
+        {
+          "path": "0383/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!232091727094218752>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 20
+        },
+        {
+          "path": "0383/0003",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0383/0003/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "kyogre",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0382",
+          "name": "Kyogre",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0382/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0382/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!232091727094218752>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0382/0001",
+          "name": "Primal",
+          "spriteCredit": {
+            "primary": "<@!544245909639397378>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0382/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!350050109741858829>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0382/0002",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!861005464682889266>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0382/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "entei",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0244",
+          "name": "Entei",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0244/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0244/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0244/0001",
+          "name": "Cutscene",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0244/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0244/0002",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!350050109741858829>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0244/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "suicune",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0245",
+          "name": "Suicune",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0245/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0245/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!95650095034273792>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0245/0001",
+          "name": "Cutscene",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0245/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!95650095034273792>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 15
+        },
+        {
+          "path": "0245/0002",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!157796074457661440>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0245/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "raikou",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0243",
+          "name": "Raikou",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0243/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0243/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0243/0001",
+          "name": "Cutscene",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0243/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0243/0002",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0243/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "heatran",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0485",
+          "name": "Heatran",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0485/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0485/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!200318546750865418>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0485/0001",
+          "name": "Mega",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0485/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0485/0002",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!157796074457661440>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0485/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "sandshrew",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0027",
+          "name": "Sandshrew",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [
+              "<@!237286997645983744>",
+              "<@!169247379453640706>"
+            ],
+            "total": 3
+          },
+          "files": 35
+        },
+        {
+          "path": "0027/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0027/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!576876006636519434>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 35
+        },
+        {
+          "path": "0027/0001",
+          "name": "Alola",
+          "spriteCredit": {
+            "primary": "<@!276369635304275968>",
+            "secondary": [
+              "<@!544245909639397378>"
+            ],
+            "total": 2
+          },
+          "files": 35
+        },
+        {
+          "path": "0027/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!276369635304275968>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "cacnea",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0331",
+          "name": "Cacnea",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0331/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0331/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!833717817445974046>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0331/0001",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0331/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!162389028061052928>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "trapinch",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0328",
+          "name": "Trapinch",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [
+              "<@!330751862590406656>",
+              "<@!356635814668664832>"
+            ],
+            "total": 3
+          },
+          "files": 35
+        },
+        {
+          "path": "0328/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0328/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!200385851069300736>",
+            "secondary": [
+              "<@!330751862590406656>",
+              "<@!356635814668664832>"
+            ],
+            "total": 3
+          },
+          "files": 35
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "shroomish",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0285",
+          "name": "Shroomish",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0285/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0285/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!234720295292895232>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0285/0001",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!861005464682889266>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0285/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "hoothoot",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0163",
+          "name": "Hoothoot",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0163/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0163/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!95650095034273792>",
+            "secondary": [
+              "<@!217899432652308480>"
+            ],
+            "total": 2
+          },
+          "files": 13
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "ursaring",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0217",
+          "name": "Ursaring",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0217/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0217/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!200385851069300736>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0217/0001",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0217/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "metagross",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0376",
+          "name": "Metagross",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0376/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0376/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!117780585635643396>",
+            "secondary": [
+              "<@!217899432652308480>"
+            ],
+            "total": 2
+          },
+          "files": 13
+        },
+        {
+          "path": "0376/0001",
+          "name": "Mega",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0376/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0376/0002",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0376/0002/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0376/0003",
+          "name": "Mega_Altcolor",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0376/0003/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "snorunt",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0361",
+          "name": "Snorunt",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [
+              "<@!702275233125630042>"
+            ],
+            "total": 2
+          },
+          "files": 35
+        },
+        {
+          "path": "0361/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0361/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0361/0001",
+          "name": "Cutscene",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0361/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "swinub",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0220",
+          "name": "Swinub",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [
+              "<@!330751862590406656>"
+            ],
+            "total": 2
+          },
+          "files": 21
+        },
+        {
+          "path": "0220/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0220/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!234720295292895232>",
+            "secondary": [
+              "<@!330751862590406656>"
+            ],
+            "total": 2
+          },
+          "files": 21
+        },
+        {
+          "path": "0220/0001",
+          "name": "Alternate",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0220/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "magnemite",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0081",
+          "name": "Magnemite",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0081/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0081/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!200385851069300736>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0081/0001",
+          "name": "Cutscene",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        },
+        {
+          "path": "0081/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!200385851069300736>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 14
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "krabby",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0098",
+          "name": "Krabby",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0098/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0098/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!234720295292895232>",
+            "secondary": [
+              "<@!350050109741858829>"
+            ],
+            "total": 2
+          },
+          "files": 13
+        },
+        {
+          "path": "0098/0001",
+          "name": "Altcolor",
+          "spriteCredit": {
+            "primary": "<@!356635814668664832>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0098/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!350050109741858829>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    },
+    {
+      "id": "wingull",
+      "previousStatus": "restricted",
+      "candidates": [
+        {
+          "path": "0278",
+          "name": "Wingull",
+          "spriteCredit": {
+            "primary": "CHUNSOFT",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0278/0000",
+          "name": "",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0278/0000/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "<@!234720295292895232>",
+            "secondary": [],
+            "total": 1
+          },
+          "files": 13
+        },
+        {
+          "path": "0278/0001",
+          "name": "Alternate",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        },
+        {
+          "path": "0278/0001/0001",
+          "name": "Shiny",
+          "spriteCredit": {
+            "primary": "",
+            "secondary": [],
+            "total": 0
+          },
+          "files": 0
+        }
+      ],
+      "decision": "New original pixel drawing. Standard source restricted; shiny/mega/regional/recolors rejected. No official pixels copied or traced."
+    }
+  ],
+  "licensedAlternatives": [
+    {
+      "id": "articuno",
+      "path": "0144/0003",
+      "permission": "CC_BY-NC_4 in credits.txt"
+    },
+    {
+      "id": "moltres",
+      "path": "0146/0003",
+      "permission": "PMDCollab_2 in credits.txt and repository README non-commercial redistribution grant"
+    },
+    {
+      "id": "ting-lu",
+      "path": "1003/0001",
+      "permission": "CC_BY-NC_4 in credits.txt; Temp standard-form submission"
+    }
+  ]
+}

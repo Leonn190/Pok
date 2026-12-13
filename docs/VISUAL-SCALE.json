@@ -1,0 +1,1208 @@
+[
+  {
+    "id": "froakie",
+    "status": "licensed",
+    "target": [
+      26,
+      34
+    ],
+    "reference": [
+      17,
+      16
+    ],
+    "scale": 1.5294117647058822,
+    "actual": [
+      26,
+      24.470588235294116
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "frogadier",
+    "status": "licensed",
+    "target": [
+      36,
+      46
+    ],
+    "reference": [
+      21,
+      24
+    ],
+    "scale": 1.7142857142857142,
+    "actual": [
+      36,
+      41.14285714285714
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "greninja",
+    "status": "licensed",
+    "target": [
+      53,
+      62
+    ],
+    "reference": [
+      27,
+      24
+    ],
+    "scale": 1.962962962962963,
+    "actual": [
+      53,
+      47.111111111111114
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "fennekin",
+    "status": "licensed",
+    "target": [
+      25,
+      39
+    ],
+    "reference": [
+      20,
+      22
+    ],
+    "scale": 1.25,
+    "actual": [
+      25,
+      27.5
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "braixen",
+    "status": "licensed",
+    "target": [
+      43,
+      46
+    ],
+    "reference": [
+      26,
+      18
+    ],
+    "scale": 1.6538461538461537,
+    "actual": [
+      43,
+      29.769230769230766
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "delphox",
+    "status": "licensed",
+    "target": [
+      58,
+      64
+    ],
+    "reference": [
+      30,
+      20
+    ],
+    "scale": 1.9333333333333333,
+    "actual": [
+      58,
+      38.666666666666664
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "chespin",
+    "status": "licensed",
+    "target": [
+      29,
+      35
+    ],
+    "reference": [
+      21,
+      14
+    ],
+    "scale": 1.380952380952381,
+    "actual": [
+      29,
+      19.333333333333332
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "quilladin",
+    "status": "licensed",
+    "target": [
+      41,
+      49
+    ],
+    "reference": [
+      25,
+      24
+    ],
+    "scale": 1.64,
+    "actual": [
+      41,
+      39.36
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "chesnaught",
+    "status": "licensed",
+    "target": [
+      68,
+      78
+    ],
+    "reference": [
+      32,
+      31
+    ],
+    "scale": 2.125,
+    "actual": [
+      68,
+      65.875
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "phantump",
+    "status": "licensed",
+    "target": [
+      27,
+      38
+    ],
+    "reference": [
+      20,
+      22
+    ],
+    "scale": 1.35,
+    "actual": [
+      27,
+      29.700000000000003
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "trevenant",
+    "status": "licensed",
+    "target": [
+      67,
+      80
+    ],
+    "reference": [
+      33,
+      23
+    ],
+    "scale": 2.0303030303030303,
+    "actual": [
+      67,
+      46.696969696969695
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "noibat",
+    "status": "licensed",
+    "target": [
+      28,
+      50
+    ],
+    "reference": [
+      31,
+      24
+    ],
+    "scale": 0.9032258064516129,
+    "actual": [
+      28,
+      21.677419354838708
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "noivern",
+    "status": "licensed",
+    "target": [
+      61,
+      105
+    ],
+    "reference": [
+      29,
+      29
+    ],
+    "scale": 2.103448275862069,
+    "actual": [
+      61,
+      61
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "hawlucha",
+    "status": "licensed",
+    "target": [
+      43,
+      52
+    ],
+    "reference": [
+      25,
+      33
+    ],
+    "scale": 1.5757575757575757,
+    "actual": [
+      39.39393939393939,
+      52
+    ],
+    "widthLimited": true
+  },
+  {
+    "id": "munchlax",
+    "status": "original",
+    "target": [
+      35,
+      43
+    ],
+    "reference": [
+      74,
+      71
+    ],
+    "scale": 0.47297297297297297,
+    "actual": [
+      35,
+      33.58108108108108
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "snorlax",
+    "status": "original",
+    "target": [
+      72,
+      90
+    ],
+    "reference": [
+      74,
+      71
+    ],
+    "scale": 0.972972972972973,
+    "actual": [
+      72,
+      69.08108108108108
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "zeraora",
+    "status": "licensed",
+    "target": [
+      56,
+      62
+    ],
+    "reference": [
+      24,
+      25
+    ],
+    "scale": 2.3333333333333335,
+    "actual": [
+      56,
+      58.333333333333336
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "mewtwo",
+    "status": "original",
+    "target": [
+      64,
+      76
+    ],
+    "reference": [
+      77,
+      75
+    ],
+    "scale": 0.8311688311688312,
+    "actual": [
+      64,
+      62.337662337662344
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "diancie",
+    "status": "licensed",
+    "target": [
+      43,
+      51
+    ],
+    "reference": [
+      25,
+      18
+    ],
+    "scale": 1.72,
+    "actual": [
+      43,
+      30.96
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "regirock",
+    "status": "original",
+    "target": [
+      65,
+      76
+    ],
+    "reference": [
+      67,
+      81
+    ],
+    "scale": 0.9382716049382716,
+    "actual": [
+      62.864197530864196,
+      76
+    ],
+    "widthLimited": true
+  },
+  {
+    "id": "regice",
+    "status": "original",
+    "target": [
+      68,
+      76
+    ],
+    "reference": [
+      73,
+      55
+    ],
+    "scale": 0.9315068493150684,
+    "actual": [
+      68,
+      51.23287671232877
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "registeel",
+    "status": "original",
+    "target": [
+      65,
+      76
+    ],
+    "reference": [
+      67,
+      81
+    ],
+    "scale": 0.9382716049382716,
+    "actual": [
+      62.864197530864196,
+      76
+    ],
+    "widthLimited": true
+  },
+  {
+    "id": "regieleki",
+    "status": "licensed",
+    "target": [
+      60,
+      80
+    ],
+    "reference": [
+      28,
+      47
+    ],
+    "scale": 1.702127659574468,
+    "actual": [
+      47.659574468085104,
+      80
+    ],
+    "widthLimited": true
+  },
+  {
+    "id": "regidrago",
+    "status": "licensed",
+    "target": [
+      60,
+      94
+    ],
+    "reference": [
+      38,
+      39
+    ],
+    "scale": 1.5789473684210527,
+    "actual": [
+      60,
+      61.578947368421055
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "regigigas",
+    "status": "original",
+    "target": [
+      90,
+      108
+    ],
+    "reference": [
+      67,
+      81
+    ],
+    "scale": 1.3333333333333333,
+    "actual": [
+      89.33333333333333,
+      108
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "tapu-koko",
+    "status": "licensed",
+    "target": [
+      56,
+      74
+    ],
+    "reference": [
+      37,
+      37
+    ],
+    "scale": 1.5135135135135136,
+    "actual": [
+      56,
+      56
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "tapu-lele",
+    "status": "licensed",
+    "target": [
+      48,
+      60
+    ],
+    "reference": [
+      27,
+      20
+    ],
+    "scale": 1.7777777777777777,
+    "actual": [
+      48,
+      35.55555555555556
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "tapu-bulu",
+    "status": "licensed",
+    "target": [
+      68,
+      86
+    ],
+    "reference": [
+      36,
+      29
+    ],
+    "scale": 1.8888888888888888,
+    "actual": [
+      68,
+      54.77777777777778
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "tapu-fini",
+    "status": "licensed",
+    "target": [
+      57,
+      76
+    ],
+    "reference": [
+      31,
+      25
+    ],
+    "scale": 1.8387096774193548,
+    "actual": [
+      57,
+      45.96774193548387
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "wo-chien",
+    "status": "original",
+    "target": [
+      65,
+      95
+    ],
+    "reference": [
+      66,
+      72
+    ],
+    "scale": 0.9848484848484849,
+    "actual": [
+      65,
+      70.9090909090909
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "chien-pao",
+    "status": "original",
+    "target": [
+      61,
+      100
+    ],
+    "reference": [
+      62,
+      77
+    ],
+    "scale": 0.9838709677419355,
+    "actual": [
+      61,
+      75.75806451612904
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "ting-lu",
+    "status": "licensed",
+    "target": [
+      78,
+      105
+    ],
+    "reference": [
+      38,
+      37
+    ],
+    "scale": 2.0526315789473686,
+    "actual": [
+      78,
+      75.94736842105264
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "chi-yu",
+    "status": "licensed",
+    "target": [
+      39,
+      60
+    ],
+    "reference": [
+      21,
+      22
+    ],
+    "scale": 1.8571428571428572,
+    "actual": [
+      39,
+      40.85714285714286
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "articuno",
+    "status": "licensed",
+    "target": [
+      70,
+      113
+    ],
+    "reference": [
+      37,
+      45
+    ],
+    "scale": 1.8918918918918919,
+    "actual": [
+      70,
+      85.13513513513513
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "moltres",
+    "status": "licensed",
+    "target": [
+      72,
+      113
+    ],
+    "reference": [
+      47,
+      61
+    ],
+    "scale": 1.5319148936170213,
+    "actual": [
+      72,
+      93.44680851063829
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "zapdos",
+    "status": "original",
+    "target": [
+      71,
+      115
+    ],
+    "reference": [
+      80,
+      88
+    ],
+    "scale": 0.8875,
+    "actual": [
+      71,
+      78.1
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "latios",
+    "status": "original",
+    "target": [
+      57,
+      96
+    ],
+    "reference": [
+      65,
+      80
+    ],
+    "scale": 0.8769230769230769,
+    "actual": [
+      57,
+      70.15384615384616
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "latias",
+    "status": "original",
+    "target": [
+      53,
+      90
+    ],
+    "reference": [
+      65,
+      80
+    ],
+    "scale": 0.8153846153846154,
+    "actual": [
+      53,
+      65.23076923076923
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "xerneas",
+    "status": "licensed",
+    "target": [
+      85,
+      98
+    ],
+    "reference": [
+      64,
+      42
+    ],
+    "scale": 1.328125,
+    "actual": [
+      85,
+      55.78125
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "rayquaza",
+    "status": "original",
+    "target": [
+      94,
+      145
+    ],
+    "reference": [
+      88,
+      73
+    ],
+    "scale": 1.0681818181818181,
+    "actual": [
+      94,
+      77.97727272727272
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "palkia",
+    "status": "original",
+    "target": [
+      90,
+      111
+    ],
+    "reference": [
+      79,
+      80
+    ],
+    "scale": 1.139240506329114,
+    "actual": [
+      90,
+      91.13924050632912
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "dialga",
+    "status": "original",
+    "target": [
+      94,
+      120
+    ],
+    "reference": [
+      79,
+      80
+    ],
+    "scale": 1.1898734177215189,
+    "actual": [
+      93.99999999999999,
+      95.18987341772151
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "giratina",
+    "status": "original",
+    "target": [
+      91,
+      138
+    ],
+    "reference": [
+      77,
+      84
+    ],
+    "scale": 1.1818181818181819,
+    "actual": [
+      91,
+      99.27272727272728
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "groudon",
+    "status": "original",
+    "target": [
+      96,
+      125
+    ],
+    "reference": [
+      79,
+      80
+    ],
+    "scale": 1.2151898734177216,
+    "actual": [
+      96,
+      97.21518987341773
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "kyogre",
+    "status": "original",
+    "target": [
+      75,
+      136
+    ],
+    "reference": [
+      68,
+      84
+    ],
+    "scale": 1.1029411764705883,
+    "actual": [
+      75,
+      92.64705882352942
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "entei",
+    "status": "original",
+    "target": [
+      70,
+      90
+    ],
+    "reference": [
+      73,
+      68
+    ],
+    "scale": 0.958904109589041,
+    "actual": [
+      70,
+      65.20547945205479
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "suicune",
+    "status": "original",
+    "target": [
+      68,
+      94
+    ],
+    "reference": [
+      74,
+      76
+    ],
+    "scale": 0.918918918918919,
+    "actual": [
+      68,
+      69.83783783783784
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "raikou",
+    "status": "original",
+    "target": [
+      70,
+      96
+    ],
+    "reference": [
+      66,
+      68
+    ],
+    "scale": 1.0606060606060606,
+    "actual": [
+      70,
+      72.12121212121212
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "volcanion",
+    "status": "licensed",
+    "target": [
+      73,
+      107
+    ],
+    "reference": [
+      39,
+      39
+    ],
+    "scale": 1.8717948717948718,
+    "actual": [
+      73,
+      73
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "heatran",
+    "status": "original",
+    "target": [
+      65,
+      95
+    ],
+    "reference": [
+      52,
+      75
+    ],
+    "scale": 1.25,
+    "actual": [
+      65,
+      93.75
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "yveltal",
+    "status": "licensed",
+    "target": [
+      94,
+      140
+    ],
+    "reference": [
+      37,
+      57
+    ],
+    "scale": 2.456140350877193,
+    "actual": [
+      90.87719298245614,
+      140
+    ],
+    "widthLimited": true
+  },
+  {
+    "id": "sandshrew",
+    "status": "original",
+    "target": [
+      26,
+      36
+    ],
+    "reference": [
+      71,
+      60
+    ],
+    "scale": 0.36619718309859156,
+    "actual": [
+      26,
+      21.971830985915492
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "cacnea",
+    "status": "original",
+    "target": [
+      28,
+      38
+    ],
+    "reference": [
+      70,
+      78
+    ],
+    "scale": 0.4,
+    "actual": [
+      28,
+      31.200000000000003
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "trapinch",
+    "status": "original",
+    "target": [
+      27,
+      42
+    ],
+    "reference": [
+      67,
+      60
+    ],
+    "scale": 0.40298507462686567,
+    "actual": [
+      27,
+      24.17910447761194
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "krookodile",
+    "status": "licensed",
+    "target": [
+      56,
+      68
+    ],
+    "reference": [
+      28,
+      29
+    ],
+    "scale": 2,
+    "actual": [
+      56,
+      58
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "shroomish",
+    "status": "original",
+    "target": [
+      23,
+      32
+    ],
+    "reference": [
+      61,
+      57
+    ],
+    "scale": 0.3770491803278688,
+    "actual": [
+      23,
+      21.491803278688522
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "hoothoot",
+    "status": "original",
+    "target": [
+      26,
+      34
+    ],
+    "reference": [
+      74,
+      59
+    ],
+    "scale": 0.35135135135135137,
+    "actual": [
+      26,
+      20.72972972972973
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "pumpkaboo",
+    "status": "licensed",
+    "target": [
+      27,
+      38
+    ],
+    "reference": [
+      19,
+      17
+    ],
+    "scale": 1.4210526315789473,
+    "actual": [
+      27,
+      24.157894736842106
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "ursaring",
+    "status": "original",
+    "target": [
+      60,
+      72
+    ],
+    "reference": [
+      74,
+      71
+    ],
+    "scale": 0.8108108108108109,
+    "actual": [
+      60,
+      57.56756756756757
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "metagross",
+    "status": "original",
+    "target": [
+      60,
+      108
+    ],
+    "reference": [
+      65,
+      75
+    ],
+    "scale": 0.9230769230769231,
+    "actual": [
+      60,
+      69.23076923076924
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "hydreigon",
+    "status": "licensed",
+    "target": [
+      70,
+      98
+    ],
+    "reference": [
+      30,
+      33
+    ],
+    "scale": 2.3333333333333335,
+    "actual": [
+      70,
+      77
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "snorunt",
+    "status": "original",
+    "target": [
+      25,
+      34
+    ],
+    "reference": [
+      69,
+      56
+    ],
+    "scale": 0.36231884057971014,
+    "actual": [
+      25,
+      20.28985507246377
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "swinub",
+    "status": "original",
+    "target": [
+      20,
+      35
+    ],
+    "reference": [
+      42,
+      59
+    ],
+    "scale": 0.47619047619047616,
+    "actual": [
+      20,
+      28.095238095238095
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "magnemite",
+    "status": "original",
+    "target": [
+      22,
+      40
+    ],
+    "reference": [
+      48,
+      81
+    ],
+    "scale": 0.4583333333333333,
+    "actual": [
+      22,
+      37.125
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "klink",
+    "status": "licensed",
+    "target": [
+      23,
+      42
+    ],
+    "reference": [
+      20,
+      22
+    ],
+    "scale": 1.15,
+    "actual": [
+      23,
+      25.299999999999997
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "krabby",
+    "status": "original",
+    "target": [
+      23,
+      45
+    ],
+    "reference": [
+      64,
+      85
+    ],
+    "scale": 0.359375,
+    "actual": [
+      23,
+      30.546875
+    ],
+    "widthLimited": false
+  },
+  {
+    "id": "wingull",
+    "status": "original",
+    "target": [
+      24,
+      48
+    ],
+    "reference": [
+      67,
+      80
+    ],
+    "scale": 0.3582089552238806,
+    "actual": [
+      24,
+      28.656716417910445
+    ],
+    "widthLimited": false
+  }
+]

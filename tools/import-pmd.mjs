@@ -1,8 +1,8 @@
 import {readFile,writeFile,mkdir,copyFile,access} from 'node:fs/promises';
 import {XMLParser} from 'fast-xml-parser';
 import {PNG} from 'pngjs';
-await import('./pmd-sources.mjs');
-await import('./pmd-tiles.mjs');
+if(!process.env.POK_ONLY)await import('./pmd-sources.mjs');
+if(!process.env.POK_ONLY)await import('./pmd-tiles.mjs');
 const root=new URL('../',import.meta.url),cache=new URL('.cache/pmd/',root),out=new URL('public/assets/',root);
 await mkdir(out,{recursive:true});await mkdir(new URL('pokemon/',out),{recursive:true});await mkdir(new URL('licenses/',out),{recursive:true});
 const species=JSON.parse(await readFile(new URL('tools/data/species.json',root),'utf8'));
@@ -20,9 +20,9 @@ async function download(repo,sha,path){const file=new URL(`${repo}/${sha}/${path
 function resolveForm(entry,path){if(Object.keys(entry.sprite_files??{}).length)return{entry,path};const sub=Object.entries(entry.subgroups??{}).filter(([,v])=>!/(shiny|mega|female|male|origin|alternate|altcolor)/i.test(v.name));for(const [key,value] of sub.sort((a,b)=>Number(!/^(|normal|average|altered|standard)$/i.test(a[1].name))-Number(!/^(|normal|average|altered|standard)$/i.test(b[1].name)))){try{return resolveForm(value,`${path}/${key}`)}catch{}}throw Error('Sem forma padrão com sprite')}
 function marker(png,x,y,w,h,color){for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++){const i=((y+yy)*png.width+x+xx)*4;if(png.data[i+3]&&color(png.data[i],png.data[i+1],png.data[i+2]))return[xx,yy]}return null}
 function ownIcon(id,index){const color=`hsl(${index*137.5%360} 46% 57%)`,glyph=id.split('-').map(w=>w[0].toUpperCase()).join('').slice(0,2);return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path fill="#10151f" d="M0 0h48v48H0z"/><path fill="${color}" d="m24 4 16 12v18L24 44 8 34V16z"/><path fill="#fff" opacity=".16" d="m24 4 0 40L8 34V16z"/><text x="24" y="29" fill="#fff" font-family="sans-serif" font-weight="700" font-size="14" text-anchor="middle">${glyph}</text></svg>`}
-const manifest={pipeline:1,source:{SpriteCollab:revision.sha,RawAsset:rawRevision.sha},species:{},tiles:[],failures};
+const manifest=process.env.POK_ONLY?JSON.parse(await readFile(new URL('manifest.json',out),'utf8')):{pipeline:1,source:{SpriteCollab:revision.sha,RawAsset:rawRevision.sha},species:{},tiles:[],failures};
 async function importSpecies(id,index){const folder=`pokemon/${id}/`;await mkdir(new URL(folder,out),{recursive:true});const fallbackPath=`${folder}fallback.svg`;await writeFile(new URL(fallbackPath,out),ownIcon(id,index));let entry,path,authors=[],record={speciesId:id,form:'standard',source:'SpriteCollab',commit:revision.sha,status:'fallback',permission:'CC BY-NC 4.0 for community submissions; no trademark rights granted',portrait:fallbackPath,fallback:fallbackPath,animations:{},files:[],credits:authors};manifest.species[id]=record;
- try{const found=Object.entries(tracker).find(([,e])=>slug(e.name)===id);if(!found)throw Error('Espécie ausente no tracker');const resolved=resolveForm(found[1],found[0]);entry=resolved.entry;path=resolved.path;record.form=entry.name||'standard';record.nationalId=found[0];record.sourcePath=`sprite/${path}`;record.url=`https://github.com/PMDCollab/SpriteCollab/tree/${revision.sha}/sprite/${path}`;
+ try{const found=Object.entries(tracker).find(([,e])=>slug(e.name)===id);if(!found)throw Error('Espécie ausente no tracker');const override={articuno:"0003",moltres:"0003","ting-lu":"0001"}[id];const resolved=override?{entry:found[1].subgroups[override],path:found[0]+"/"+override}:resolveForm(found[1],found[0]);entry=resolved.entry;path=resolved.path;record.form=entry.name||'standard';record.nationalId=found[0];record.sourcePath=`sprite/${path}`;record.url=`https://github.com/PMDCollab/SpriteCollab/tree/${revision.sha}/sprite/${path}`;
  const creditIds=[entry.sprite_credit?.primary,...(entry.sprite_credit?.secondary??[]),entry.portrait_credit?.primary,...(entry.portrait_credit?.secondary??[])].filter(Boolean);authors=[...new Set(creditIds)].map(c=>creditNames[c]??{name:c,contact:''});record.credits=authors;
  if(creditIds.includes('CHUNSOFT')){record.status='restricted';record.permission='Arte oficial CHUNSOFT: redistribuição específica não estabelecida; ícone original usado.';throw Error(record.permission)}
  const xml=await download('SpriteCollab',revision.sha,`sprite/${path}/AnimData.xml`),document=parser.parse(xml.toString()).AnimData,anims=Array.isArray(document.Anims.Anim)?document.Anims.Anim:[document.Anims.Anim],byName=Object.fromEntries(anims.map(a=>[a.Name,a]));
@@ -40,7 +40,8 @@ async function importSpecies(id,index){const folder=`pokemon/${id}/`;await mkdir
  if(entry.portrait_credit?.primary!=='CHUNSOFT'&&Object.hasOwn(entry.portrait_files??{},'Normal')){try{const portrait=await download('SpriteCollab',revision.sha,`portrait/${path}/Normal.png`);const file=`${folder}portrait.png`;await writeFile(new URL(file,out),portrait);record.portrait=file;record.files.push(file)}catch(e){failures.push({id,resource:'portrait',reason:String(e)})}}
  if(record.portrait===fallbackPath){const anim=normalized.animations.Idle??normalized.animations.Walk,image=PNG.sync.read(await readFile(new URL(anim.image,out))),frame=anim.frames[0],portrait=new PNG({width:frame.w,height:frame.h});PNG.bitblt(image,portrait,frame.x,frame.y,frame.w,frame.h,0,0);const file=`${folder}portrait.png`;await writeFile(new URL(file,out),PNG.sync.write(portrait));record.portrait=file;record.files.push(file)}record.status=requested.slice(0,4).every(n=>byName[n])?'ok':'fallback';
  }catch(e){record.reason=String(e);failures.push({id,resource:'sprite',reason:String(e)})}console.log(id,record.status);}
-let next=0;await Promise.all(Array.from({length:4},async()=>{while(next<species.length){const i=next++;await importSpecies(species[i],i)}}));
+const selected=process.env.POK_ONLY?process.env.POK_ONLY.split(','):species;let next=0;await Promise.all(Array.from({length:4},async()=>{while(next<selected.length){const i=next++;await importSpecies(selected[i],i)}}));
+if(process.env.POK_ONLY){await writeFile(new URL('manifest.json',out),JSON.stringify(manifest));process.exit(0);}
 // RawAsset has no repository-wide license. Keep candidate downloads private and
 // publish only the original terrain atlas until explicit per-file permission exists.
 const tileTree=JSON.parse(await readFile(new URL('TileDtef-tree.json',cache),'utf8')).tree;

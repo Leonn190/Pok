@@ -30,3 +30,5 @@ Após receber autorização explícita para publicação: executar git push -u o
 - Autorização explícita recebida para main/Pages e backend Pok via Tunnel.
 - Cenário original gerado e integrado: 40 pisos, 160 bordas, 23 objetos, panorama, chunks de 16×16 e minimapa da mesma descrição visual. Máscara lógica preservada. Inspeção visual ainda pendente.
 - LeonServidor: instalador dedicado concluído após reboot, sem upgrade geral; Docker/firewall/watchdog instalados. Verificação operacional e deploy Pok pendentes.
+
+- Arte V2: 33 formas comunitárias licenciadas (30 preservadas + Articuno/Moltres/Ting-Lu), 34 interpretações originais animadas; nenhuma ausência ou substituto geométrico em uso. Auditoria e fontes restritas preservadas em docs/ASSET-AUDIT.json. Escala fixa por forma, pranchas reais em public/assets/reference. Prancha geral inspecionada; cinco formas limitadas pela largura, registradas em VISUAL-SCALE.json.
