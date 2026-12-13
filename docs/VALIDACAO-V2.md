@@ -1,0 +1,29 @@
+# Validação V2 — 13/12/2026
+
+## Inspeção visual e operacional curta
+
+- Navegador existente, preview Vite restrito a 127.0.0.1. O primeiro preview dentro do sandbox não era acessível ao navegador; foi substituído pela mesma execução em loopback fora dele. Não houve instalação de navegador/SDK.
+- Menu, fila, funções, galeria de jogáveis, pilares/serpentina, arranjo aliado, arena/HUD/minimapa e painéis P/C foram efetivamente abertos e inspecionados. Capturas reais foram mostradas na conversa; nenhuma imagem de conceito foi apresentada como screenshot do jogo.
+- Layouts de 1600×900 e 1024×600 inspecionados. Uma captura imediatamente após resize mostrou a transição; a seguinte confirmou o viewport completo correto.
+- Percurso manual curto em oito direções na base, com câmera acompanhando o próprio corpo; parada e abertura/fechamento de painel observadas. Sem medição quantitativa de fluidez.
+- Os seis setores foram vistos em uma página temporária local que usa o próprio WorldRenderer e a mesma máscara. Isso é inspeção do cenário renderizado, não playtest desses terrenos. Após observar repetição excessiva, foram reduzidas as diferenças dos pisos, preenchidos paredões, ampliadas copas e plataformas e redesenhado o tile de arbusto funcional.
+- Prancha comparativa das 67 formas inspecionada. Evoluções alinhadas e escalas reais salvas em public/assets/reference; Phantump menor que metade de Trevenant. As 34 interpretações originais são simplificadas; não são sprites PMD oficiais.
+
+O carregamento 6×6 passou rapidamente com assets já prontos; não foi capturado em inspeção dedicada. O resultado e todas as configurações/receitas não foram exercitados exaustivamente. Colisão em gelo/lama, evolução durante partida e todos os estados de cada espécie não foram playtestados. Não afirmar validação completa por inspeção estática.
+
+## Compilação e publicação
+
+Uma verificação inicial de TypeScript encontrou dois erros concretos, corrigidos. O workflow Pages executou a verificação de tipos, build e upload reais com sucesso. A primeira publicação falhou porque a API ainda não listava o artefato recém-enviado; foi adicionada espera limitada por registro e a publicação seguinte (710cdd3, run 49148625051) concluiu com sucesso. Nenhum build local do cliente ou loop de lint/testes foi executado.
+
+## Infraestrutura
+
+- Instalador existente concluiu a distribuição dedicada e serviços, reutilizando rootfs/checksum.
+- Agent implantou o backend e seu healthcheck privado passou.
+- Inspeção de isolamento existente passou; painel confirmado somente em 127.0.0.1:9090.
+- Quick Tunnel somente Pok, URL real obtida no próprio projeto.
+- HTTP público `/healthz`: 200, ok, protocolo 1/conteúdo 4.1.1.
+- WSS com Origin Pages: `helloAck`; nenhum token impresso ou versionado.
+
+O primeiro deploy foi corrigido para o retorno vazio do Docker 29; o seguinte detectou o hardlink interno legítimo do esbuild. A cópia passou a verificar integralmente os vínculos internos e produzir arquivos independentes, continuando a recusar vínculos externos. As verificações de runtime/firewall/mounts não foram afrouxadas.
+
+Sem teste de carga, ataques simulados, rede doméstica, banco, persistência ou medição de estabilidade/capacidade multiplayer. O endereço trycloudflare é temporário. A confirmação do cliente Pages com endpoint e observação de duas filas será registrada em PROGRESS.md após a publicação do vínculo.

@@ -9,15 +9,19 @@
 - Menu panorâmico, fila, draft fullscreen, arranjo aliado, carga 6×6, resultado, preferências com abas, HUD incremental e painéis P/C/TAB.
 - Inspeção manual real em navegador: menu/fila/funções/jogáveis/pilares/arranjo/arena/P/C; 1600×900 e 1024×600. Percurso curto com oito direções. Corrigidas prévia, posição de funções, retratos recortados e repetição de caminhos. Carregamento passou rapidamente; não capturado visualmente.
 - Não medidos desempenho, balanceamento, capacidade ou estabilidade multiplayer. Sem suíte automatizada, carga ou build local do cliente.
-- LeonServidor dedicado instalado pós-reboot: Docker, firewall, watchdog ativos; automount/interop desligados. Um projeto Pok criado, sem banco, 512 MB/0,5 CPU/3 GB, auto-update/autostart desligados. Deploy/tunnel pendentes.
+- LeonServidor dedicado instalado pós-reboot: Docker, firewall, watchdog ativos; automount/interop desligados. Um projeto Pok criado, sem banco, 512 MB/0,5 CPU/3 GB, auto-update/autostart desligados. Backend 26ad57e implantado; isolamento/HTTP privado passaram. Quick Tunnel apenas Pok publicado, /healthz 200 e WSS helloAck com Origin Pages; endpoint real em docs/LEONSERVIDOR-POK.md.
 
 ## Commits concluídos
 - 6640911 — cenário e biomas
 - d3f2e16 — sprites, escalas, pranchas
 - 7baaae8 — movimento/câmera
+- 26ad57e — telas/HUD, publicado
+- 710cdd3 — correção de registro do artefato Pages; workflow 49148625051 concluído com sucesso
 
 ## Próximo passo exato
-Publicar etapa de telas/HUD na main e acompanhar o workflow Pages real; implantar o mesmo commit pelo projeto Pok (5368c9070950) no painel loopback. Corrigir apenas falhas reais; verificar isolamento existente antes de publicar Quick Tunnel, obter URL real, validar /healthz e WSS com Origin Pages, atualizar public/config/online.json e republicar. Não publicar painel/outros serviços. Completar inspeção dos seis biomas e registrar limitações.
+Publicar este bloco final (cenário revisado após inspeção, confirmação de arranjo, configuração WSS real e documentação); implantar o novo HEAD pelo projeto Pok, verificando o commit e o /healthz. Redeploy recria Quick Tunnel: ler o novo hostname real, atualizar online.json se mudar e publicar o cliente. Confirmar Pages com indicação online e, se viável, dois clientes na mesma fila, cancelando antes de gerar partida. Encerrar o preview local e atualizar este registro com o resultado real.
 
 ## Franquia
-Última consulta: 71% restantes na janela de cinco horas. Parar e salvar se chegar a 4%; não consumir crédito de reset.
+Última consulta: 54% restantes na janela de cinco horas. Parar e salvar se chegar a 4%; não consumir crédito de reset.
+
+- Seis biomas inspecionados pelo WorldRenderer real em página temporária local; cenário ajustado após observação. Não foi playtest de gelo/lama. Sem arte conceitual apresentada como screenshot.

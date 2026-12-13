@@ -2,11 +2,11 @@ import Phaser from 'phaser';
 import type {EntityView} from '../../core/view.js';
 import type {AssetEntry} from './assets.js';
 import {metadata} from './assets.js';
-export interface Body {sprite:Phaser.GameObjects.Sprite;ring:Phaser.GameObjects.Graphics;bar:Phaser.GameObjects.Graphics;shadow:Phaser.GameObjects.Graphics;lastX:number;lastY:number;hurt:number;frameKey:string;state:string;since:number;direction:number;form:string;evolved:number;castStart:number;walkPhase:number}
+export interface Body {sprite:Phaser.GameObjects.Sprite;ring:Phaser.GameObjects.Graphics;bar:Phaser.GameObjects.Graphics;shadow:Phaser.GameObjects.Graphics;label:Phaser.GameObjects.Text;lastX:number;lastY:number;hurt:number;frameKey:string;state:string;since:number;direction:number;form:string;evolved:number;castStart:number;walkPhase:number}
 export function createBody(scene:Phaser.Scene,e:EntityView,entry:AssetEntry):Body{
- return{sprite:scene.add.sprite(e.pos.x,e.pos.y,entry.fallback),ring:scene.add.graphics(),bar:scene.add.graphics(),shadow:scene.add.graphics(),lastX:e.pos.x,lastY:e.pos.y,hurt:0,frameKey:'',state:'Idle',since:performance.now(),direction:0,form:e.form,evolved:0,castStart:-1,walkPhase:0};
+ return{sprite:scene.add.sprite(e.pos.x,e.pos.y,entry.fallback),ring:scene.add.graphics(),bar:scene.add.graphics(),shadow:scene.add.graphics(),label:scene.add.text(0,0,'',{fontFamily:'Segoe UI',fontSize:'10px',color:'#f1f5fa',stroke:'#10151f',strokeThickness:3}),lastX:e.pos.x,lastY:e.pos.y,hurt:0,frameKey:'',state:'Idle',since:performance.now(),direction:0,form:e.form,evolved:0,castStart:-1,walkPhase:0};
 }
-export function destroyBody(b:Body){b.sprite.destroy();b.ring.destroy();b.bar.destroy();b.shadow.destroy();}
+export function destroyBody(b:Body){b.sprite.destroy();b.ring.destroy();b.bar.destroy();b.shadow.destroy();b.label.destroy();}
 export function renderBody(b:Body,e:EntityView,entry:AssetEntry,x:number,y:number,now:number,delta:number,tick:number,local:boolean,team:number,reduced:boolean){
  const meta=metadata.get(e.form),profile=meta?.visualProfile??entry.visualProfile,height=profile?.actualBodyHeight??32,scale=profile?.scale??1;
  if(e.form!==b.form){b.form=e.form;b.evolved=now+800;b.state='';}
@@ -27,7 +27,7 @@ export function renderBody(b:Body,e:EntityView,entry:AssetEntry,x:number,y:numbe
  b.sprite.setPosition(x,y-hover+bob).setDepth(y).setAlpha(life);if(b.hurt>now)b.sprite.setTint(0xffbbbb);else if(b.evolved>now)b.sprite.setTint(0xffefba);else b.sprite.clearTint();
  b.shadow.clear().setDepth(y-2);if(e.alive){const [rx,ry]=profile?.shadow??[18,5];b.shadow.fillStyle(0x111f26,.38).fillEllipse(x,y+3,rx*2,ry*2);}
  const color=e.team===null?0xd9b86c:e.team===team?0x4ca7ff:0xf16b73;b.ring.clear().setDepth(y-1);if(e.alive){b.ring.lineStyle(local?1.5:1,local?0xe8c16b:color,local?.85:.55);if(e.team===null)b.ring.strokePoints([{x:x-e.radius,y},{x,y:y-e.radius*.45},{x:x+e.radius,y},{x,y:y+e.radius*.45}],true);else if(e.team!==team){for(let k=0;k<8;k++)b.ring.beginPath().arc(x,y,e.radius,k*Math.PI/4,k*Math.PI/4+.24).strokePath();}else b.ring.strokeEllipse(x,y+3,e.radius*2,e.radius*.8);}
- const width=e.kind==='pillar'?82:e.kind==='hero'?56:30,barY=y-height-hover-9;b.bar.clear().setDepth(870000+y);if(e.alive&&(e.kind!=='troop'||local||moved>0)){
+ const width=e.kind==='pillar'?82:e.kind==='hero'?56:30,barY=y-height-hover-9;b.label.setVisible(e.alive&&e.kind==='hero').setText(String(e.level)).setPosition(x-width/2-12,barY-5).setDepth(870001+y);b.bar.clear().setDepth(870000+y);if(e.alive&&(e.kind!=='troop'||local||moved>0)){
   b.bar.fillStyle(0x10151f,.95).fillRect(x-width/2-1,barY-1,width+2,7).fillStyle(e.kind==='hero'?0xa2d795:color).fillRect(x-width/2,barY,width*Math.max(0,e.hp/e.maxHp),5);
   if(e.shield)b.bar.fillStyle(0x99e4ef).fillRect(x-width/2,barY-3,width*Math.min(.5,e.shield/e.maxHp),2);
   if(e.kind==='hero')b.bar.fillStyle(0x89a9ed,.9).fillRect(x-width/2,barY+7,width*e.energy/e.maxEnergy,2);

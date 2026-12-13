@@ -1,22 +1,23 @@
 import {writeFile,mkdir,readFile} from 'node:fs/promises';
 import {Pixel,hash} from './pixel-art.mjs';
 const out=new URL('../public/assets/world/',import.meta.url);await mkdir(out,{recursive:true});
-const palettes={grass:['405b41','4b6947','59794d','77915b'],sand:['ba945c','c6a46a','d5b67a','ead096'],metal:['566773','5c707c','71838a','92a1a0'],snow:['c0d2dc','d8e5e6','eaf0e7','f8f7e9'],ice:['6eabbf','85bfd0','a4d8df','d6eef0'],water:['367e8c','46999e','60b4b5','a4dad0'],mud:['504e3d','625c42','7a6c4b','90845e'],rock:['3b4650','525b60','6b7371','8d9387'],haunted:['263c3e','33494a','465650','658174'],lava:['743e3d','b4563b','df8e43','f3bd68']};
+const palettes={grass:['4a6549','506b4b','58734f','7b945a'],sand:['b79a69','bea170','c5a977','d2b987'],metal:['576c78','607582','687e88','899b9e'],snow:['c0d2dc','d8e5e6','eaf0e7','f8f7e9'],ice:['6eabbf','85bfd0','a4d8df','d6eef0'],water:['367e8c','46999e','60b4b5','a4dad0'],mud:['504e3d','625c42','7a6c4b','90845e'],rock:['3b4650','525b60','6b7371','8d9387'],haunted:['2a4142','30494a','385251','647c68'],lava:['743e3d','b4563b','df8e43','f3bd68']};
 const names=Object.keys(palettes),tiles=new Pixel(32*names.length,32*4),edges=new Pixel(32*names.length,32*16);
 for(const [index,name]of names.entries())for(let v=0;v<4;v++){
  const p=palettes[name],t=new Pixel(32,32);t.rect(0,0,32,32,p[1]);
  // Broad clusters, grooves, leaves and stone seams instead of per-pixel noise.
- for(let k=0;k<9;k++){const n=hash(k+v*91,index),x=n%32,y=(n>>>7)%32;t.ellipse(x,y,3+n%5,1+(n>>>4)%3,p[n%3]);}
- if(name==='metal'){t.line(0,23-v*3,32,20-v*3,p[0]);t.line(11+v*4,0,9+v*4,21-v*3,p[0]);t.line(0,24-v*3,31,21-v*3,p[2]);for(const[x,y]of[[5,5],[26,27]]){t.rect(x,y,2,2,p[3]);t.dot(x+1,y+2,p[0]);}}
- if(name==='grass'||name==='haunted')for(let k=0;k<6;k++){const n=hash(k,v+index),x=n%29,y=(n>>>9)%29;t.line(x,y+2,x+1,y-1,p[2]);t.line(x+1,y,x+3,y-2,p[3]);}
- if(name==='sand')for(let k=0;k<3;k++){const y=4+k*11+v;t.line(1,y,14,y-2,p[2]);t.line(15,y-2,29,y,p[2]);}
- if(name==='ice'){t.line(3,v*4,11,13,p[3]);t.line(11,13,27,17,p[0]);t.line(11,13,9,27,p[2]);}
+ for(let k=0;k<7;k++){const n=hash(k+v*91,index),x=6+n%20,y=5+(n>>>7)%22;t.ellipse(x,y,2+n%3,1+(n>>>4)%2,p[n%3]);}
+ if(name==='metal'){t.line(8,12+v,21,12+v,p[2]);t.rect(23,22,2,1,p[2]);}
+ if(name==='grass'||name==='haunted')for(let k=0;k<3;k++){const n=hash(k,v+index),x=n%29,y=(n>>>9)%29;t.line(x,y+2,x+1,y-1,p[2]);t.line(x+1,y,x+3,y-2,p[3]);}
+ if(name==='sand')for(let k=0;k<3;k++){const y=4+k*11;t.line(1,y,14,y-2,p[2]);t.line(15,y-2,29,y,p[2]);}
+ if(name==='ice'){t.line(6,6+v*4,13,15,p[2]);t.line(13,15,25,20,p[0]);if(v===2)t.line(13,15,11,27,p[2]);}
  if(name==='water'){for(let k=0;k<3;k++){const y=4+k*11;t.line(v*2,y,13+v*2,y,p[2]);t.line(13+v*2,y,19+v*2,y-2,p[2]);}t.rect(4+v*4,7,4,1,p[3]);}
  if(name==='snow'){t.ellipse(8+v*3,22,11,3,p[2]);t.line(1,25,18,25,p[0]);t.rect(22,8+v,3,1,p[3]);}
  if(name==='mud')t.ellipse(12+v,17,10,4,p[0]);
  tiles.blit(t,index*32,v*32);
  for(let mask=0;mask<16;mask++){const e=new Pixel(32,32);for(let a=0;a<32;a++){const w=3+(hash(a>>2,index)%4);if(!(mask&1))e.rect(a,0,1,w,p[2]);if(!(mask&2))e.rect(32-w,a,w,1,p[2]);if(!(mask&4))e.rect(a,32-w,1,w,p[0]);if(!(mask&8))e.rect(0,a,w,1,p[0]);}edges.blit(e,index*32,mask*32);}
 }
+const bush=new Pixel(32,32);bush.ellipse(16,26,16,7,'344c3e');for(let k=0;k<22;k++){const x=hash(k)%32,y=23+hash(k,1)%8;bush.poly([[x-3,y],[x-3,y-13],[x,y-7],[x+3,y-20],[x+4,y]],k%3?'587c4e':'73925a');bush.line(x,y-2,x+2,y-15,'9ca56b');}await writeFile(new URL('bush-tile.png',out),bush.buffer());
 await writeFile(new URL('floor.png',out),tiles.buffer());await writeFile(new URL('edges.png',out),edges.buffer());
 const objectNames=['pine','ice-rock','snow-bank','cactus','sandstone','bones','machine','column','scrap','tree','roots','flowers','twisted-tree','mushrooms','ruin','palm','shells','coast-rock','bush','cliff','crystal-blue','crystal-red','camp-stones'];
 const objects=new Pixel(128*objectNames.length,128);
