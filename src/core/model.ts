@@ -23,14 +23,15 @@ export interface PokemonDef {id:string;name:string;forms:string[];types:Element[
 export interface ItemDef {id:string;name:string;components:string[];stats:Partial<Stats>;cost:number;trigger?:string;benefit?:string;signature?:string;strength:number;duration:number;cd:number}
 export interface Catalog {version:string;pokemon:Record<string,PokemonDef>;attacks:Record<string,AttackDef>;items:Record<string,ItemDef>}
 export interface AttackState {id:string;stage:number;path:string;mastery:boolean;ready:number;lastCd:number}
-export interface Effect {id:number;kind:EffectId;source:number;attack:string;end:number;next:number;power:number;stats?:Partial<Stats>;relative?:Partial<Stats>;offense?:Stats}
+export interface Effect {id:number;kind:EffectId;source:number;attack:string;end:number;next:number;power:number;stats?:Partial<Stats>;relative?:Partial<Stats>;offense?:Stats;weather?:Weather;origin?:Vec}
 export interface Shield {id:number;source:string;kind:'physical'|'special'|'universal';amount:number;end:number}
-export interface Cast {id:number;attack:AttackDef;slot:number;aim:Vec;origin:Vec;direction:Vec;commit:number;end:number;committed:boolean;offense:Stats;weather:Weather;hit:Set<number>;start:number;boost:number}
+export interface Cast {id:number;attack:AttackDef;slot:number;aim:Vec;origin:Vec;direction:Vec;commit:number;end:number;committed:boolean;offense:Stats;weather:Weather;hit:Set<number>;start:number;boost:number;finished?:boolean;drained?:boolean}
+export interface Impact {source:number;target:number;cast:Cast;scale:number;periodic:boolean}
 export interface InputIntent {x:number;y:number;aim:Vec;buttons:number;pressed:number;seq:number;tick:number}
 export interface Entity {
  id:number;def:string;form:string;kind:'hero'|'pillar'|'wild'|'troop'|'summon';team:TeamId|null;owner?:string;pos:Vec;vel:Vec;facing:Vec;home:Vec;
- radius:number;mass:number;level:number;hp:number;energy:number;stats:Stats;dirty:boolean;effects:Effect[];shields:Shield[];attacks:AttackState[];cast?:Cast;
- input:InputIntent;inputAt:number;alive:boolean;deadAt:number;respawnAt:number;lastDamage:number;lastHostile:number;lastAttacker?:number;lastReveal:number;
+ forced?:{velocity:Vec;end:number};radius:number;mass:number;level:number;hp:number;energy:number;stats:Stats;dirty:boolean;effects:Effect[];shields:Shield[];attacks:AttackState[];cast?:Cast;
+ input:InputIntent;inputAt:number;buffer?:{slot:number;aim:Vec;end:number};alive:boolean;deadAt:number;respawnAt:number;lastDamage:number;lastHostile:number;lastAttacker?:number;lastReveal:number;
  hRef:number;healCeiling:number;pillarSlot?:number;lane?:Lane;waypoint:number;iv?:number;camp?:number;legend:boolean;free:boolean;born:number;
  cc:number[];passive:Record<string,number>;hits:Record<string,{tick:number;slot:number}[]>;contributors:Record<string,number>;path:Vec[];planAt:number;goal?:Vec;aiState:string;distanceMoved:number;
 }

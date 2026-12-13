@@ -11,17 +11,17 @@
 - Workflow de publicação real Pages preparado, ainda não acionado.
 
 ## Em andamento / falta
-- Revisão estática e correções de integração, regras e UI. Código ainda não considerado entrega validada.
-- Tornar bootstrap do importador reproduzível a partir de checkout limpo com revisões fixas.
+- Revisão estática avançada: inicialização, novo jogo, impactos simultâneos, XP/elementos, colisão, privacidade, IA, árvore e inventário corrigidos. Sem aceite por execução.
+- Importador reproduzível finalizado com revisões fixas e manifesto ordenado.
 - Finalizar README e docs/IMPLEMENTACAO.md com limitações reais.
 - Commit final, push e publicação real pelo GitHub Pages; verificar resultado do workflow.
 - Não executar builds/testes locais, navegador, servidor, lint ou sondagens de rede.
 
 ## Próximo passo exato
-Corrigir inicialização do Phaser (evento create antes de preparar assets), revisar combate simultâneo/projeção de visão e fechar contratos de UI. Depois finalizar importador e documentação, fazer push e acionar somente o workflow de publicação final.
+Finalizar a revisão de contratos cliente/servidor e documentação; confirmar acesso de publicação, fazer o push final e acompanhar o workflow real do GitHub Pages. Não rodar o jogo nem verificações executáveis locais.
 
 ## Estado operacional
 - Backend público não informado: public/config/online.json permanece com url:null.
 - LeonServidor não foi alterado nem iniciado.
 - Nenhum build, teste ou playtest local executado. A publicação ainda não ocorreu.
-- Commit inicial: 1d6f0ba. Consultas da franquia disponíveis; última leitura: 82% restantes na janela de cinco horas.
+- Commit inicial: 1d6f0ba. Consultas da franquia disponíveis; última leitura: 66% restantes na janela de cinco horas.

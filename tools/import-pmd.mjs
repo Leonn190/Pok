@@ -1,6 +1,8 @@
 import {readFile,writeFile,mkdir,copyFile,access} from 'node:fs/promises';
 import {XMLParser} from 'fast-xml-parser';
 import {PNG} from 'pngjs';
+await import('./pmd-sources.mjs');
+await import('./pmd-tiles.mjs');
 const root=new URL('../',import.meta.url),cache=new URL('.cache/pmd/',root),out=new URL('public/assets/',root);
 await mkdir(out,{recursive:true});await mkdir(new URL('pokemon/',out),{recursive:true});await mkdir(new URL('licenses/',out),{recursive:true});
 const species=JSON.parse(await readFile(new URL('tools/data/species.json',root),'utf8'));
@@ -42,12 +44,13 @@ let next=0;await Promise.all(Array.from({length:4},async()=>{while(next<species.
 // RawAsset has no repository-wide license. Keep candidate downloads private and
 // publish only the original terrain atlas until explicit per-file permission exists.
 const tileTree=JSON.parse(await readFile(new URL('TileDtef-tree.json',cache),'utf8')).tree;
-const candidates=[['snow','DarkIceMountain'],['metal','Steel'],['water','BeachCave'],['sand','DesertRegion'],['grass','Forest'],['haunted','DeepDuskForest1']];
+const candidates=[['snow','DarkIceMountain'],['metal','SteelAegisCave'],['water','BeachCave'],['sand','DesertRegion'],['grass','Forest'],['haunted','DeepDuskForest1']];
 for(const[biome,pattern]of candidates){const file=tileTree.find(t=>t.type==='blob'&&t.path.startsWith(pattern)&&/\/tileset_0.png$/.test(t.path));if(file){try{await download('RawAsset',rawRevision.sha,`TileDtef/${file.path}`)}catch(e){failures.push({id:biome,resource:'tileset',reason:String(e)})}}manifest.tiles.push({biome,status:'restricted',source:'RawAsset',commit:rawRevision.sha,sourcePath:file?`TileDtef/${file.path}`:null,permission:'Sem licença ou permissão individual na árvore consultada; usa atlas original.',fallback:'terrain.png'});}
 const palette=['#617850','#c5ab77','#7a8895','#d2e1ed','#9dc7d8','#6594a7','#6e7557','#777b83','#666083','#c96f3c','#333e50','#91a874'];
 const terrain=new PNG({width:32*palette.length,height:32*16});let seed=41067;const rnd=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)/4294967296};
 for(let index=0;index<palette.length;index++)for(let variant=0;variant<16;variant++){const color=palette[index].match(/\w\w/g).map(s=>parseInt(s,16));for(let y=0;y<32;y++)for(let x=0;x<32;x++){let noise=Math.floor(rnd()*13)-6;const edge=(y<2&&!(variant&1))||(x>29&&!(variant&2))||(y>29&&!(variant&4))||(x<2&&!(variant&8));if(edge)noise-=22;if((index===2||index===10)&&(x===0||y===0))noise-=18;if(index===4&&(x+y*2)%17<2)noise+=20;if(index===5&&y%12===Math.floor(x/8)%3)noise+=18;if(index===0&&rnd()<.025)noise+=24;const k=((variant*32+y)*terrain.width+index*32+x)*4;for(let c=0;c<3;c++)terrain.data[k+c]=Math.max(0,Math.min(255,color[c]+noise));terrain.data[k+3]=255}}
 await writeFile(new URL('terrain.png',out),PNG.sync.write(terrain,{deflateLevel:9}));manifest.terrain={image:'terrain.png',tile:32,columns:palette.length,variants:16,origin:'Arte original procedural Pok, seed visual 41067',license:'CC0-1.0'};
+manifest.species=Object.fromEntries(species.map(id=>[id,manifest.species[id]]));failures.sort((a,b)=>a.id.localeCompare(b.id)||a.resource.localeCompare(b.resource));
 await writeFile(new URL('manifest.json',out),JSON.stringify(manifest));
 const credits=['# Créditos de arte','',`SpriteCollab: revisão ${revision.sha}. Arte comunitária sob CC BY-NC 4.0. Uso não comercial com atribuição; sem endosso ou licença da marca Pokémon.`,`Fonte: https://github.com/PMDCollab/SpriteCollab/tree/${revision.sha}`,'','Derivações: seleção de animações, normalização de duração/âncoras/aliases, compressão PNG e recortes de retratos. Fontes oficiais identificadas como CHUNSOFT não foram redistribuídas.',''];
 for(const id of species){const r=manifest.species[id];credits.push(`- **${id}** (${r.status}): ${r.credits.map(c=>`${c.name}${c.contact&&!c.contact.includes('@')?` (${c.contact})`:''}`).join(', ')||'ícone original Pok'}. ${r.url??''} ${r.reason??''}`)}credits.push('',`RawAsset consultado em ${rawRevision.sha}; tilesets com permissão indefinida foram substituídos por cenário original CC0.`,`Fonte: https://github.com/PMDCollab/RawAsset/tree/${rawRevision.sha}`,'','Ícones originais e atlas de terreno: Pok / Codex, CC0-1.0. Símbolos e sons procedurais originais. Pokémon e nomes pertencem a seus respectivos titulares. Projeto de fã não comercial.');await writeFile(new URL('CREDITS.md',out),credits.join('\n')+'\n');console.log(`Importação concluída: ${species.length} formas; ${failures.length} ocorrências registradas.`);

@@ -1,4 +1,4 @@
-import type {Match,Entity,StatusSpec,Stats,EffectId,Vec} from '../model.js';
+import type {Match,Entity,StatusSpec,Stats,EffectId,Vec,Weather} from '../model.js';
 import {ticks} from '../../content/rules.js';
 import {emit} from '../events.js';
 import {stats} from './stats.js';
@@ -6,11 +6,11 @@ export const CC:EffectId[]=['stun','root','silence','sleep','freeze','fear','tau
 export const STOP:EffectId[]=['stun','sleep','freeze'];
 export const harmful:EffectId[]=[...CC,'burn','poison','bleed','slow','paralysis','confusion','vulnerability','weakness','wound'];
 export const has=(e:Entity,...kinds:EffectId[])=>e.effects.some(s=>kinds.includes(s.kind));
-export function applyEffect(m:Match,target:Entity,source:Entity,spec:StatusSpec,attack:string,offense?:Stats){if(!target.alive)return;const ten=stats(m,target).Ten;let duration=spec.duration,power=spec.power??({slow:.25,paralysis:.2,confusion:30,vulnerability:.1,weakness:.15,wound:.3,haste:.2,fortify:20} as Partial<Record<EffectId,number>>)[spec.id]??1;
+export function applyEffect(m:Match,target:Entity,source:Entity,spec:StatusSpec,attack:string,offense?:Stats,weather?:Weather,origin?:Vec,magnitudeScale=1){if(!target.alive)return;const ten=stats(m,target).Ten;let duration=spec.duration,power=spec.power??({slow:.25,paralysis:.2,confusion:30,vulnerability:.1,weakness:.15,wound:.3,haste:.2,fortify:20} as Partial<Record<EffectId,number>>)[spec.id]??1;
  if(CC.includes(spec.id)){target.cc=target.cc.filter(t=>m.tick-t<=ticks(6));duration*= (1-ten)*[1,.7,.4][Math.min(2,target.cc.length)];target.cc.push(m.tick)}else if(['slow','paralysis','confusion','vulnerability','weakness','wound'].includes(spec.id))power*=1-ten;
- if(spec.id==='confusion')power*=target.id%2?1:-1;const end=m.tick+ticks(duration),same=target.effects.filter(e=>e.kind===spec.id),stack=['poison','bleed'].includes(spec.id);
+ power*=magnitudeScale;if(spec.id==='confusion')power*=target.id%2?1:-1;const end=m.tick+ticks(duration),same=target.effects.filter(e=>e.kind===spec.id),stack=['poison','bleed'].includes(spec.id);
  if(stack&&same.length>=3){const old=same.sort((a,b)=>a.end-b.end)[0];target.effects.splice(target.effects.indexOf(old),1)}
- const old=!stack?same[0]:undefined;if(old){old.end=Math.max(old.end,end);if(Math.abs(power)>Math.abs(old.power)){old.power=power;old.source=source.id;old.offense=offense}}else target.effects.push({id:m.nextId++,kind:spec.id,source:source.id,attack,end,next:m.tick+ticks(1),power,offense:offense?{...offense}:undefined});target.dirty=true;
+ const old=!stack?same[0]:undefined;if(old){old.end=Math.max(old.end,end);const strongerBurn=spec.id==='burn'&&(offense?.SpA??source.stats.SpA)>(old.offense?.SpA??0);if(Math.abs(power)>Math.abs(old.power)||strongerBurn){old.power=power;old.source=source.id;old.offense=offense;old.weather=weather;old.origin=origin}}else target.effects.push({id:m.nextId++,kind:spec.id,source:source.id,attack,end,next:m.tick+ticks(1),power,offense:offense?{...offense}:undefined,weather,origin:origin?{...origin}:undefined});target.dirty=true;
  if(CC.includes(spec.id)){const p=m.players.find(p=>p.id===target.owner);if(p)p.recall=0;if(has(target,...STOP,'silence','fear','taunt')){if(!target.cast?.committed||target.cast.attack.executor==='channel'||target.cast.attack.executor==='dash')target.cast=undefined}}
  if(source.owner&&harmful.includes(spec.id))target.contributors[source.owner]=m.tick;
 }
