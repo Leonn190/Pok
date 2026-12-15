@@ -14,9 +14,12 @@ Estado e próximo passo: [PROGRESS.md](PROGRESS.md). Implementação, fontes e l
 
 ## Arte
 
-67 formas: 33 animações comunitárias licenciadas e 34 interpretações originais animadas. Nenhum sprite CHUNSOFT, shiny ou mega foi usado como substituto da forma normal; não são sprites oficiais. Não há placeholders de letras/hexágonos em uso. [Créditos](public/assets/CREDITS.md), [auditoria](docs/ASSET-AUDIT.json), [escala por forma](docs/VISUAL-SCALE.json), [prancha geral](public/assets/reference/all-forms.html) e [evoluções](public/assets/reference/evolutions.html).
+65 das 67 formas do jogo usam sprites e animações PMD importados do SpriteCollab. Wo-Chien e Chien-Pao ainda não têm sprites de corpo na fonte baixada e mantêm a arte anterior; nenhum desenho novo é gerado. Os arquivos finais ficam em `public/assets/pokemon/<espécie>/`, com metadados de duração, direção, pontos de apoio e créditos originais. [Créditos](public/assets/CREDITS.md), [auditoria](docs/ASSET-AUDIT.json) e [prancha geral](public/assets/reference/all-forms.html).
 
-Cenário original: seis ambientes, paredes, vegetação funcional, plataformas e panorama; máscara lógica intacta. `npm run assets:import` executa o pipeline completo com revisões fixas/cache fora do Git. Os arquivos finais já acompanham o repositório; a partida não busca arte de terceiros.
+`npm run assets:import` baixa o ZIP master, extrai todas as formas principais em `sprites/` e instala as espécies usadas pelo jogo. O arquivo completo e suas subformas ficam no cache ignorado pelo Git; apenas os recursos usados acompanham o jogo. O pipeline não executa o gerador de desenhos de Pokémon. O cenário continua usando a arte existente. A partida carrega os arquivos locais, sem buscar sprites de terceiros.
+
+Para repetir apenas a instalação após o download: `node tools/import-pmd.mjs --archive && node tools/normalize-visuals.mjs`. Para conferir arquivos e animações: `node tools/verify-pmd.mjs`.
+
 
 ## Comandos
 

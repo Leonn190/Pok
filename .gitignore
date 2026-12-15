@@ -5,3 +5,5 @@ dist/
 .env.*
 *.log
 *.tmp
+sprites/
+pmd.zip
