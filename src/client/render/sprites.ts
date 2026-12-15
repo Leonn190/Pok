@@ -13,7 +13,10 @@ export function renderBody(b:Body,e:EntityView,entry:AssetEntry,x:number,y:numbe
  const moved=Math.hypot(x-b.lastX,y-b.lastY),walk=moved>Math.max(.04,delta*.002),cc=e.effects.some(s=>['stun','sleep','freeze'].includes(s.kind));
  let state=!e.alive?'Death':e.cast?'Cast':cc||b.hurt>now?'Hurt':walk?'Walk':'Idle';
  if(state!==b.state||(e.cast&&e.cast.start!==b.castStart)){if(b.state==='Death'&&e.alive)b.spawned=now;b.since=now;b.state=state;if(e.cast)b.castStart=e.cast.start;}
- const face=e.cast?.direction??(walk?{x:x-b.lastX,y:y-b.lastY}:e.facing);if(Math.hypot(face.x,face.y)>.05){const angle=Math.atan2(-face.x,face.y),candidate=(Math.round(angle/(Math.PI/4))+8)%8,oldAngle=b.direction*Math.PI/4,diff=Math.abs(Math.atan2(Math.sin(angle-oldAngle),Math.cos(angle-oldAngle)));if(candidate!==b.direction&&diff>Math.PI/8+.07)b.direction=candidate;}
+ // Use simulation velocity so interpolation/reconciliation cannot reverse the facing for one frame.
+ const face=e.cast?.direction??(Math.hypot(e.vel.x,e.vel.y)>.05?e.vel:walk?{x:0,y:0}:e.facing);
+ // PMD rows run down, down-right, right; original sheets use the reverse order.
+ if(Math.hypot(face.x,face.y)>.05){const angle=Math.atan2(entry.status==='original'?-face.x:face.x,face.y),candidate=(Math.round(angle/(Math.PI/4))+8)%8,oldAngle=b.direction*Math.PI/4,diff=Math.abs(Math.atan2(Math.sin(angle-oldAngle),Math.cos(angle-oldAngle)));if(candidate!==b.direction&&diff>Math.PI/8+.07)b.direction=candidate;}
  const animName=state==='Cast'?(e.cast!.geometry.executor==='projectile'?'Shoot':tick<e.cast!.commit?'Charge':'Attack'):state==='Death'?'Hurt':state;
  const anim=meta?.animations[animName]??meta?.animations[state==='Walk'?'Walk':'Idle']??meta?.animations.Walk;
  if(anim&&b.sprite.scene.textures.exists(anim.image)){
@@ -28,7 +31,7 @@ export function renderBody(b:Body,e:EntityView,entry:AssetEntry,x:number,y:numbe
  b.shadow.clear().setDepth(y-2);if(e.alive){const [rx,ry]=profile?.shadow??[18,5];b.shadow.fillStyle(0x111f26,.38).fillEllipse(x,y+3,rx*2,ry*2);}
  const color=e.team===null?0xd9b86c:e.team===team?0x4ca7ff:0xf16b73;b.ring.clear().setDepth(y-1);if(e.alive){b.ring.lineStyle(local?1.5:1,local?0xe8c16b:color,local?.85:.55);if(e.team===null)b.ring.strokePoints([{x:x-e.radius,y},{x,y:y-e.radius*.45},{x:x+e.radius,y},{x,y:y+e.radius*.45}],true);else if(e.team!==team){for(let k=0;k<8;k++)b.ring.beginPath().arc(x,y,e.radius,k*Math.PI/4,k*Math.PI/4+.24).strokePath();}else b.ring.strokeEllipse(x,y+3,e.radius*2,e.radius*.8);}
  const width=e.kind==='pillar'?82:e.kind==='hero'?56:30,barY=y-height-hover-9;b.label.setVisible(e.alive&&e.kind==='hero').setText(String(e.level)).setPosition(x-width/2-12,barY-5).setDepth(870001+y);b.bar.clear().setDepth(870000+y);if(e.alive&&(e.kind!=='troop'||local||moved>0)){
-  b.bar.fillStyle(0x10151f,.95).fillRect(x-width/2-1,barY-1,width+2,7).fillStyle(e.kind==='hero'?0xa2d795:color).fillRect(x-width/2,barY,width*Math.max(0,e.hp/e.maxHp),5);
+  b.bar.fillStyle(0x10151f,.95).fillRect(x-width/2-1,barY-1,width+2,7).fillStyle(color).fillRect(x-width/2,barY,width*Math.max(0,e.hp/e.maxHp),5);
   if(e.shield)b.bar.fillStyle(0x99e4ef).fillRect(x-width/2,barY-3,width*Math.min(.5,e.shield/e.maxHp),2);
   if(e.kind==='hero')b.bar.fillStyle(0x89a9ed,.9).fillRect(x-width/2,barY+7,width*e.energy/e.maxEnergy,2);
   if(e.kind==='pillar')for(const k of[1,2])b.bar.lineStyle(2,0x10151f).lineBetween(x-width/2+width*k/3,barY,x-width/2+width*k/3,barY+5);
