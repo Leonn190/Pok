@@ -7,16 +7,16 @@ export function createBody(scene:Phaser.Scene,e:EntityView,entry:AssetEntry):Bod
  return{sprite:scene.add.sprite(e.pos.x,e.pos.y,entry.fallback),ring:scene.add.graphics(),bar:scene.add.graphics(),shadow:scene.add.graphics(),label:scene.add.text(0,0,'',{fontFamily:'Segoe UI',fontSize:'10px',color:'#f1f5fa',stroke:'#10151f',strokeThickness:3}),lastX:e.pos.x,lastY:e.pos.y,hurt:0,frameKey:'',state:'Idle',since:performance.now(),spawned:performance.now(),direction:0,form:e.form,evolved:0,castStart:-1,walkPhase:0};
 }
 export function destroyBody(b:Body){b.sprite.destroy();b.ring.destroy();b.bar.destroy();b.shadow.destroy();b.label.destroy();}
-export function renderBody(b:Body,e:EntityView,entry:AssetEntry,x:number,y:number,now:number,delta:number,tick:number,local:boolean,team:number,reduced:boolean){
+export function renderBody(b:Body,e:EntityView,entry:AssetEntry,x:number,y:number,now:number,delta:number,tick:number,local:boolean,team:number,reduced:boolean,velocity=e.vel){
  const meta=metadata.get(e.form),profile=meta?.visualProfile??entry.visualProfile,height=profile?.actualBodyHeight??32,scale=profile?.scale??1;
  if(e.form!==b.form){b.form=e.form;b.evolved=now+800;b.state='';}
  const moved=Math.hypot(x-b.lastX,y-b.lastY),walk=moved>Math.max(.04,delta*.002),cc=e.effects.some(s=>['stun','sleep','freeze'].includes(s.kind));
  let state=!e.alive?'Death':e.cast?'Cast':cc||b.hurt>now?'Hurt':walk?'Walk':'Idle';
  if(state!==b.state||(e.cast&&e.cast.start!==b.castStart)){if(b.state==='Death'&&e.alive)b.spawned=now;b.since=now;b.state=state;if(e.cast)b.castStart=e.cast.start;}
- // Use simulation velocity so interpolation/reconciliation cannot reverse the facing for one frame.
- const face=e.cast?.direction??(Math.hypot(e.vel.x,e.vel.y)>.05?e.vel:walk?{x:0,y:0}:e.facing);
+ // Movement owns facing while travelling; keep the last direction when stopped.
+ const face=Math.hypot(velocity.x,velocity.y)>.05?velocity:e.cast?.direction;
  // PMD rows run down, down-right, right; original sheets use the reverse order.
- if(Math.hypot(face.x,face.y)>.05){const angle=Math.atan2(entry.status==='original'?-face.x:face.x,face.y),candidate=(Math.round(angle/(Math.PI/4))+8)%8,oldAngle=b.direction*Math.PI/4,diff=Math.abs(Math.atan2(Math.sin(angle-oldAngle),Math.cos(angle-oldAngle)));if(candidate!==b.direction&&diff>Math.PI/8+.07)b.direction=candidate;}
+ if(face&&Math.hypot(face.x,face.y)>.05){const angle=Math.atan2(entry.status==='original'?-face.x:face.x,face.y),candidate=(Math.round(angle/(Math.PI/4))+8)%8,oldAngle=b.direction*Math.PI/4,diff=Math.abs(Math.atan2(Math.sin(angle-oldAngle),Math.cos(angle-oldAngle)));if(candidate!==b.direction&&diff>Math.PI/8+.07)b.direction=candidate;}
  const animName=state==='Cast'?(e.cast!.geometry.executor==='projectile'?'Shoot':tick<e.cast!.commit?'Charge':'Attack'):state==='Death'?'Hurt':state;
  const anim=meta?.animations[animName]??meta?.animations[state==='Walk'?'Walk':'Idle']??meta?.animations.Walk;
  if(anim&&b.sprite.scene.textures.exists(anim.image)){
