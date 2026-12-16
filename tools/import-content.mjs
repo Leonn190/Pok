@@ -9,19 +9,19 @@ const keys=['Atk','SpA','Vida','Def','SpD','Vel','HVl','Vamp','Per','Reg','Ene',
 const zero=()=>Object.fromEntries(keys.map(k=>[k,0]));
 const number=s=>Number(s.replace(',','.'));
 const result=[];
-const roles=[['AHP AAM HHL VAM','B1a A1b B2a A1b',[0,1,2]],['SSP SSE VSS SHH','A2a A2b A2a A2b',[3,1,0]],['VVD VDR VVM VDL','A1a B1b A1b B2a',[2,3,1]],['VSL VAL VDR SLE','B1a A1b B1a A2b',[3,1,2]],['SSM SHP SSE VSM','B2a A2b B2a B1b',[1,2,3]],['AAH AHL VAM ADP','B1a A1b B1a A1b',[0,1,3]],['VVV VDR VVD VRR','A1a B1b A1b A1b',[2,3,1]],['AHH AAP AML VAM','B1a A1b B2a A1b',[0,1,3]],['SSP SSE SHH VSS','A2a A1b B2a B2b',[3,1,0]],['VSR VSD VSE SSR','A2a A1b A1b B2a',[2,3,1]]];
+const roles=['AHP AAM HHL VAM','SSP SSE VSS SHH','VVD VDR VVM VDL','VSL VAL VDR SLE','SSM SHP SSE VSM','AAH AHL VAM ADP','VVV VDR VVD VRR','AHH AAP AML VAM','SSP SSE SHH VSS','VSR VSD VSE SSR'];
 const heroRows=rows(sections('### 25.1','### 25.2')).filter(r=>!r[0].startsWith('Linha'));
-for(const row of heroRows.filter(r=>r[0].includes(' / '))){const [line,t]=row[0].split(' / '),forms=line.split('→').map(id),name=line.split('→').at(-1),[size,mass]=row[1].split('/'),stats=zero(),growth=zero();['Vida','Atk','SpA','Def','SpD','Vel','Reg','Ene','ERe'].forEach((k,i)=>{[stats[k],growth[k]]=row[i+2].split('/').map(number)});const extra=heroRows.find(r=>r[0]===name);['HVl','Vamp','Per','Amp','Dur','AS','Ten'].forEach((k,i)=>{[stats[k],growth[k]]=extra[i+1].split('/').map(number);if(['Vamp','Amp','Dur','AS','Ten'].includes(k)){stats[k]/=100;growth[k]/=100}});const profile=roles[result.length];result.push({id:id(name),name,forms,types:t.split(',').map(s=>types[s.trim()]),size,mass:number(mass),stats,growth,attacks:[0,1,2,3].map(i=>`${id(name)}-${i}`),passive:['torrent','blaze','bulletproof','harvest','infiltrator','unburden','thick-fat','volt-absorb','pressure','clear-body'][result.length],kind:'hero',difficulty:0,recipes:profile[0].split(' '),paths:profile[1].split(' '),masteries:profile[2]});}
-function native(row,kind,region,difficulty,size){const label=row[0].replace(/^(Top|Mid|Bot) /,''),[name,t]=label.split(' / ');let vals,kit,passive;
- if(kind==='pillar'){vals=row.slice(1,6).map(Number);kit=row[6];passive=row[7];size='XL';difficulty=0}
- else if(region&&kind==='wild'){vals=row.slice(1,6).map(Number);kit=row[6];passive=row[7]}
- else {vals=row[1].split('/').map(Number);kit=row[2];passive=row[3]}
+for(const row of heroRows.filter(r=>r[0].includes(' / '))){const [line,t]=row[0].split(' / '),forms=line.split('→').map(id),name=line.split('→').at(-1),[size,mass]=row[1].split('/'),stats=zero(),growth=zero();['Vida','Atk','SpA','Def','SpD','Vel','Reg','Ene','ERe'].forEach((k,i)=>{[stats[k],growth[k]]=row[i+2].split('/').map(number)});const extra=heroRows.find(r=>r[0]===name);['HVl','Vamp','Per','Amp','Dur','AS','Ten'].forEach((k,i)=>{[stats[k],growth[k]]=extra[i+1].split('/').map(number);if(['Vamp','Amp','Dur','AS','Ten'].includes(k)){stats[k]/=100;growth[k]/=100}});const profile=roles[result.length];result.push({id:id(name),name,forms,types:t.split(',').map(s=>types[s.trim()]),size,mass:number(mass),stats,growth,attacks:['fireball','firejet','firebeam','firedash','fireorbs'],passive:['torrent','blaze','bulletproof','harvest','infiltrator','unburden','thick-fat','volt-absorb','pressure','clear-body'][result.length],kind:'hero',difficulty:0,recipes:profile.split(' ')});}
+function native(row,kind,region,difficulty,size){const label=row[0].replace(/^(Top|Mid|Bot) /,''),[name,t]=label.split(' / ');let vals,passive;
+ if(kind==='pillar'){vals=row.slice(1,6).map(Number);passive=row[7];size='XL';difficulty=0}
+ else if(region&&kind==='wild'){vals=row.slice(1,6).map(Number);passive=row[7]}
+ else {vals=row[1].split('/').map(Number);passive=row[3]}
  const [Vida,Atk,SpA,Def,SpD]=vals,stats={...zero(),Vida,Atk,SpA,Def,SpD};
  if(kind==='pillar')Object.assign(stats,{Vel:80,Ene:160,ERe:10,Ten:.45});
  else if(region)Object.assign(stats,{Vel:size==='XL'?100:110,Reg:2,Ene:160,ERe:8,Ten:.25});
  else if(kind==='free')Object.assign(stats,{Vel:110,Reg:.5,Ene:60,ERe:4});
  else Object.assign(stats,{Vel:[125,115,105][difficulty-1],Reg:[1.5,2,3][difficulty-1],Ene:[80,100,130][difficulty-1],ERe:[5,6,7][difficulty-1],Ten:[0,.05,.1][difficulty-1]});
- result.push({id:id(name),name,forms:[id(name)],types:t.split(',').map(s=>types[s.trim()]),size,mass:{P:.7,M:1,G:2,XL:kind==='pillar'?5:4}[size],stats,growth:zero(),attacks:kit.split(' ').map((k,i)=>`native-${id(name)}-${i}-${k}`),passive:id(passive),kind,difficulty,region,recipes:[],paths:[],masteries:[]});
+ result.push({id:id(name),name,forms:[id(name)],types:t.split(',').map(s=>types[s.trim()]),size,mass:{P:.7,M:1,G:2,XL:kind==='pillar'?5:4}[size],stats,growth:zero(),attacks:['fireball','firejet','firebeam','firedash','fireorbs'],passive:id(passive),kind,difficulty,region,recipes:[]});
 }
 for(const r of rows(sections('### 26.2','### 26.3')).filter(r=>r[0].includes(' / ')&&r[0]!=='Pilar / tipos'))native(r,'pillar');
 for(const r of rows(sections('### 26.3','### 26.4')).filter(r=>/^(Top|Mid|Bot) /.test(r[0]))){const region=r[0].split(' ')[0].toLowerCase();native(r,'wild',region,region==='mid'?4:3,region==='mid'?'XL':'G')}

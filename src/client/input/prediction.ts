@@ -12,7 +12,7 @@ export class MovementPrediction {
  const locked=entity.effects.some(e=>['stun','root','sleep','freeze'].includes(e.kind));
  if(entity.forced||entity.effects.some(e=>['fear','taunt'].includes(e.kind))||entity.cast&&(entity.cast.geometry.executor==='teleport'||entity.cast.geometry.executor==='dash'&&view.tick>=entity.cast.commit)){this.velocity={x:0,y:0};return pos;}
  const types=catalog.pokemon[entity.def].types,terrain=this.grid.terrain[cell(this.grid,pos)],channel=entity.cast?.geometry.executor==='channel'&&view.tick>=entity.cast.commit;
- this.velocity=movementVelocity(types,terrain,view.self.stats.Vel,locked||channel?{x:0,y:0}:{x:input.x,y:input.y},this.velocity,locked,!!entity.cast&&view.tick<entity.cast.commit);
+ this.velocity=movementVelocity(types,terrain,view.self.stats.Vel,locked||channel?{x:0,y:0}:{x:input.x,y:input.y},this.velocity,locked,!!entity.cast&&view.tick<entity.cast.commit,entity.cast?.geometry.activation==='hold'?entity.cast.geometry.moveFactor:1);
  let next=sweep(this.grid,pos,add(pos,mul(this.velocity,1/30)),entity.radius,view.team);
  for(const body of view.entities)if(body.id!==entity.id&&body.alive){const d=distance(body.pos,next),overlap=body.radius+entity.radius-d,invOther=body.kind==='wild'||body.kind==='pillar'?0:1/body.mass,share=(1/entity.mass)/(1/entity.mass+invOther);if(overlap>0&&d>0)next=sweep(this.grid,next,add(next,mul(normal(sub(next,body.pos)),Math.min(12,overlap*share))),entity.radius,view.team);}
  if(view.phase==='preparation'&&distance(next,base(view.team))>150)next=add(base(view.team),mul(normal(sub(next,base(view.team))),150));return next;

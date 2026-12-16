@@ -3,10 +3,16 @@ import {canon} from '../../content/items.js';
 import {base} from '../../content/map.js';
 import {distance,clamp} from '../math.js';
 import {stats} from '../combat/stats.js';
-import {resolveAttack} from '../../content/attacks.js';
-import {STAGE_LEVEL,ticks} from '../../content/rules.js';
+import {resolveAttack,upgradeAvailable} from '../../content/attacks.js';
+import {ticks} from '../../content/rules.js';
 export function inventoryAction(m:Match,p:Player,a:Action):string|null {const e=m.entities.get(p.entity)!;
- if(a.kind==='upgrade'){const s=e.attacks[a.slot];if(!s||e.cast?.slot===a.slot)return 'Ataque em execução';const next=s.mastery?7:s.stage+1;if(next>6||p.level<STAGE_LEVEL[next]||(next===6?p.masteryPoints:p.points)<1)return 'Aprimoramento indisponível';const options=next===2?['A','B']:next===3?['1','2']:next===4?['a','b']:['+'];if(!options.includes(a.choice))return 'Escolha inválida';const before=resolveAttack(m.catalog.attacks[s.id],s.path,s.stage,s.mastery);if(next===6){p.masteryPoints--;s.mastery=true}else{p.points--;s.stage++;if(next<5)s.path+=a.choice}const after=resolveAttack(m.catalog.attacks[s.id],s.path,s.stage,s.mastery),k=[1,.5,.35,.35][a.slot],newCd=Math.max(.15,after.cd/(1+k*stats(m,e).HVl/100));const ratio=before.cd?clamp((s.ready-m.tick)/ticks(s.lastCd||before.cd),0,1):0;s.ready=m.tick+ticks(newCd)*ratio;s.lastCd=newCd;return null}
+ if(a.kind==='upgrade'){
+ const s=e.attacks[a.slot];if(!Number.isInteger(a.slot)||a.slot<0||a.slot>3||!s||!upgradeAvailable(p.level,e.attacks,a.slot))return 'Aprimoramento indisponível';
+ if(s.stage===0){if(!m.catalog.pokemon[e.def].attacks.includes(a.choice)||!Object.hasOwn(m.catalog.attacks,a.choice)||e.attacks.some(x=>x.id===a.choice))return 'Escolha inválida';s.id=a.choice;s.stage=1;p.points--;return null}
+ if(!(s.stage===1?['A','B']:['+']).includes(a.choice))return 'Escolha inválida';
+ const before=resolveAttack(m.catalog.attacks[s.id],s.path,s.stage);if(s.stage===1)s.path=a.choice;s.stage++;p.points--;
+ const after=resolveAttack(m.catalog.attacks[s.id],s.path,s.stage),newCd=Math.max(.15,after.cd/(1+.4*stats(m,e).HVl/100));
+ const ratio=clamp((s.ready-m.tick)/ticks(s.lastCd||before.cd),0,1);s.ready=e.channelCooldown?.slot===a.slot?Infinity:m.tick+Math.ceil(ticks(newCd)*ratio);s.lastCd=newCd;return null}
  if(!['buy','sell','fuse','swap'].includes(a.kind))return 'Ação inválida';if(!e.alive)return 'Você está renascendo';if(distance(e.pos,base(p.team))>192)return 'Disponível na base';
  const inv=[...p.inventory];let gold=p.gold;
  if(a.kind==='buy'){if(!m.catalog.items[a.item]||a.item.length!==1)return 'Básico inválido';const slot=inv.indexOf(null);if(slot<0)return 'Inventário cheio';if(gold<300)return 'Ouro insuficiente';gold-=300;inv[slot]=a.item}

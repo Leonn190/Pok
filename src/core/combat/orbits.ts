@@ -1,0 +1,11 @@
+import type {Match,Entity,Cast} from '../model.js';
+import {DT,ticks} from '../../content/rules.js';
+import {BASIC_SLOT} from '../../content/attacks.js';
+import {add,normal,sub,distance,segmentDistance} from '../math.js';
+import {nearby,lineOfSight} from '../world/grid.js';
+import {allowed,impact} from './damage.js';
+export function orbPosition(e:Entity,phase:number,tick:number){const o=e.orbit!,a=o.cast.attack,angle=phase+(tick-o.cast.commit)*DT*a.orbSpeed;return add(e.pos,{x:Math.cos(angle)*a.range,y:Math.sin(angle)*a.range})}
+export function activateOrbit(m:Match,e:Entity,c:Cast){if(e.orbit)return;e.orbit={cast:c,end:m.tick+ticks(c.attack.duration),orbs:[0,1,2].map(i=>({id:m.nextId++,phase:i*Math.PI*2/3,hits:{}}))};e.dirty=true}
+export function updateOrbits(m:Match){for(const e of m.entities.values()){const o=e.orbit;if(!o)continue;if(!e.alive||o.end<=m.tick||!o.orbs.length){e.orbit=undefined;e.dirty=true;continue}const a=o.cast.attack;for(const orb of o.orbs){const p=orbPosition(e,orb.phase,m.tick),prev=orbPosition(e,orb.phase,m.tick-1);for(const t of nearby(m,e.pos,a.range+a.orbRadius+64)){if((orb.hits[t.id]??-Infinity)>m.tick||!allowed(m,e,t,e.pos)||!lineOfSight(m.grid,e.pos,p)||!lineOfSight(m.grid,p,t.pos)||segmentDistance(t.pos,prev,p)>t.radius+a.orbRadius)continue;impact(m,e,t,{...o.cast,origin:{...e.pos},hit:new Set()},1,true);orb.hits[t.id]=m.tick+ticks(a.interval)}}}}
+// Called only after the official damage pipeline confirms a successful basic hit.
+export function launchOrb(m:Match,e:Entity,target:Entity,basic:Cast){const o=e.orbit;if(basic.slot!==BASIC_SLOT||basic.orbFired||!o||o.end<=m.tick||!o.orbs.length)return;basic.orbFired=true;const orb=o.orbs.shift()!,pos=orbPosition(e,orb.phase,m.tick),a=o.cast.attack,direction=normal(sub(target.pos,pos));if(!lineOfSight(m.grid,e.pos,pos)){e.dirty=true;return}const c:Cast={...o.cast,id:m.nextId++,origin:pos,direction,hit:new Set(),attack:{...a,executor:'projectile',base:a.shotBase,spa:a.shotSpa,power:m.catalog.pokemon[e.def].kind==='free'?.6:1,range:distance(pos,target.pos)+target.radius+a.orbRadius,width:a.orbRadius*2,radius:a.shotRadius,speed:430}};m.projectiles.push({id:m.nextId++,cast:c,source:e.id,team:e.team,pos,previous:pos,direction,remaining:c.attack.range,hits:[],target:target.id});e.dirty=true}

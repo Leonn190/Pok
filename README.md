@@ -28,4 +28,4 @@ Para repetir apenas a instalação após o download: `node tools/import-pmd.mjs 
 - Node 24; `PORT` padrão 3000; saúde `/healthz`; WebSocket `/ws`.
 - `ALLOWED_ORIGINS=https://leonn190.github.io`, `MAX_MATCHES=1`, `MAX_QUEUE=12`.
 
-WASD move; mouse mira; M1/M2/Shift/E atacam; P abre loja/árvores; C exército; B retorno; TAB placar; ESC fecha/cancela; Alt+clique abre pings. Preferências e teclas configuráveis.
+WASD move; mouse mira; M1 básico; M2/Shift/Q/E especiais; P abre loja/ataques; C exército; B retorno; TAB placar; ESC fecha/cancela; Alt+clique abre pings. Preferências e teclas configuráveis.

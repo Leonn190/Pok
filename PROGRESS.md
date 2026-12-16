@@ -45,3 +45,20 @@ A próxima verificação de interface exige retomar Computer Use após a interru
 - Ajustes finais de opacidade/retratos do minimapa receberam validação de tipos/build no workflow; sem nova inspeção visual após o Escape.
 
 - Encerramento: instalação/deploy/Pages concluídos; registro final enviado por commit de documentação com [skip ci], evitando um novo build sem mudança de produto. Working tree deve ficar limpa.
+
+
+## Etapa Fogo — alterações locais em 16/12/2026
+
+Implementado no checkout Pok, sem commit/push/deploy. Registro operacional anterior descreve a versão publicada, não estas alterações locais.
+
+- Catálogo substituído por cinco especiais de fogo; removidos kits, definições nativas, árvores e maestria do código ativo e do gerador. Perfis Pokémon preservados; pool agora tem cinco IDs globais.
+- Básico independente em M1; especiais M2/Shift/Q/E, input com press/hold/release/cancel, sequência e bloqueio de release após CC. Cancelamento por Escape, foco, morte e painéis; timeout autoritativo existente mantido.
+- Progressão por quatro fases de quatro pontos, estágios 1–4, caminho A/B permanente e melhorias lineares. Cooldown proporcional; definições comprometidas mantidas por casts/órbitas.
+- Reutilizados projectile/área cone/linha/dash/impact/effects/stats. Canalizações acrescentam quantum pago, direção móvel, calor e cooldown final; `src/core/combat/orbits.ts` acrescenta estado orbital e reação ao acerto confirmado do básico.
+- Integração em spawn, bots/NPCs, movimento/previsão, snapshots, validação do protocolo e HUD/loja. Animações escolhem capacidades e texturas reais; direção de ataque precede movimento; pose final sustentada.
+- VFX procedurais: fogo em camadas, rastros, cone, feixe, dash, esferas, queimadura e impactos. Ícones próprios, mira local, culling, orçamento por cena e redução de detalhes. Sem novos assets/dependências.
+- Balanceamento provisório centralizado; básico por categoria predominante da ficha, HVl 1/0,4, IA canaliza por até 3s. Nenhuma passiva ganhou poder: removida a condição exclusiva do antigo escudo Chesnaught; fortificação usa vínculo genérico; Infiltrator consulta executor diretamente, inclusive básico ranged. Queimadura passa a respeitar potência do status, necessária aos caminhos e à autoqueimadura.
+
+Revisão realizada: leitura estática dos consumidores alterados, referências de catálogo/slots/progressão, protocolo, fila de impactos e snapshots. Não executados builds, compilador, suíte automatizada, benchmark, instalação, navegador/playtest ou validação online, conforme o comando. Sem alegação de desempenho ou qualidade visual observada.
+
+Pendências de validação: inspeção visual real de VFX/animações por forma (incluindo âncoras e transições), calibração em partida e ensaio local/online com dois clientes. O acabamento procedural precisa ser avaliado visualmente antes de considerar os critérios estéticos aprovados. Compilação e execução não verificadas por restrição do pedido. Cliente e backend publicados ainda usam o protocolo anterior; mudanças locais exigem publicação conjunta futura autorizada.

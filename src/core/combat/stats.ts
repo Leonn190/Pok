@@ -14,5 +14,5 @@ export function stats(m:Match,e:Entity):Stats {
  if(e.team!==null&&m.tick%6===0){const aura=[...m.entities.values()].some(o=>o.alive&&o.team===e.team&&o.id!==e.id&&m.catalog.pokemon[o.def].passive==='aura'&&distance(o.pos,e.pos)<=95);if(aura){a.Def+=8;a.SpD+=8}}
  for(const k of STAT_KEYS)a[k]=Math.max(0,(a[k])*(1+relative[k]));a.Vida=Math.max(1,a.Vida);a.Amp=Math.max(-.9,(p.stats.Amp+p.growth.Amp*(e.level-1)+e.effects.reduce((v,s)=>v+(s.stats?.Amp??0)-(s.kind==='weakness'?s.power:0),0))*(1+relative.Amp));
  a.Dur=clamp(p.stats.Dur+p.growth.Dur*(e.level-1)+(fixed[p.passive]?.Dur??0)+e.effects.reduce((v,s)=>v+(s.stats?.Dur??0)-(s.kind==='vulnerability'?s.power:0),0),-.5,.9);a.Vel=clamp(a.Vel,0,300);a.HVl=clamp(a.HVl,0,200);a.Ten=clamp(a.Ten,0,.8);
- const previous=e.stats;if(previous.Vida>0&&a.Vida!==previous.Vida&&e.kind!=='pillar')e.hp=e.hp/previous.Vida*a.Vida;if(previous.Ene>0&&a.Ene!==previous.Ene)e.energy=e.energy/previous.Ene*a.Ene;e.stats=a;e.dirty=false;return a;
+ if(e.orbit&&e.orbit.end>m.tick&&e.alive)a.Vel*=1+e.orbit.orbs.length*e.orbit.cast.attack.orbHaste;const previous=e.stats;if(previous.Vida>0&&a.Vida!==previous.Vida&&e.kind!=='pillar')e.hp=e.hp/previous.Vida*a.Vida;if(previous.Ene>0&&a.Ene!==previous.Ene)e.energy=e.energy/previous.Ene*a.Ene;e.stats=a;e.dirty=false;return a;
 }

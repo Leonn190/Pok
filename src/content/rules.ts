@@ -1,12 +1,11 @@
 import type {Stats,Stat,Role,Lane} from '../core/model.js';
-export const TICK_RATE=30, DT=1/TICK_RATE, PROTOCOL_VERSION=1, CONTENT_VERSION='4.1.1';
+export const TICK_RATE=30, DT=1/TICK_RATE, PROTOCOL_VERSION=2, CONTENT_VERSION='4.2.0-fire';
 export const ticks=(seconds:number)=>Math.ceil(seconds*TICK_RATE);
 export const STAT_KEYS:Stat[]=['Atk','SpA','Vida','Def','SpD','Vel','HVl','Vamp','Per','Reg','Ene','ERe','Amp','Dur','AS','Ten'];
 export const zeroStats=():Stats=>Object.fromEntries(STAT_KEYS.map(k=>[k,0])) as Stats;
 export const ROLES:Role[]=['top','mid1','mid2','bot','jungle-top','jungle-bot'];
 export const LANES:Lane[]=['top','mid','bot'];
 export const ROLE_NAMES:Record<Role,string>={top:'Top',mid1:'Mid 1',mid2:'Mid 2',bot:'Bot','jungle-top':'Selva superior','jungle-bot':'Selva inferior'};
-export const STAGE_LEVEL=[0,1,2,6,10,14,18];
 export const xpForLevel=(l:number)=>100*(l-1)+10*(l-1)*(l-2);
 export const SIZE={P:{radius:11,mass:.7,height:30},M:{radius:16,mass:1,height:40},G:{radius:23,mass:2,height:52},XL:{radius:32,mass:4,height:64}};
 export const TYPE_COLORS:Record<string,string>={normal:'#b9bac4',fire:'#f89b56',water:'#59aafa',electric:'#f6dc65',grass:'#83c56c',ice:'#8ae0e9',fighting:'#d9a55f',poison:'#bd77d6',ground:'#c4a164',flying:'#a6d2f2',psychic:'#ef7ab7',bug:'#b4be5d',rock:'#ac956c',ghost:'#8a81be',dragon:'#8788f0',dark:'#657083',steel:'#b4c8d8',fairy:'#f1a1d3'};

@@ -1,4 +1,4 @@
-// Gerado de docs/GDD.md por tools/import-content.mjs.
+// Perfis preservados; pool provisória global de fogo.
 import type {PokemonDef} from "../../core/model.js";
 export const POKEMON:PokemonDef[]=[
   {
@@ -52,10 +52,11 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "greninja-0",
-      "greninja-1",
-      "greninja-2",
-      "greninja-3"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "torrent",
     "kind": "hero",
@@ -65,17 +66,6 @@ export const POKEMON:PokemonDef[]=[
       "AAM",
       "HHL",
       "VAM"
-    ],
-    "paths": [
-      "B1a",
-      "A1b",
-      "B2a",
-      "A1b"
-    ],
-    "masteries": [
-      0,
-      1,
-      2
     ]
   },
   {
@@ -129,10 +119,11 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "delphox-0",
-      "delphox-1",
-      "delphox-2",
-      "delphox-3"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "blaze",
     "kind": "hero",
@@ -142,17 +133,6 @@ export const POKEMON:PokemonDef[]=[
       "SSE",
       "VSS",
       "SHH"
-    ],
-    "paths": [
-      "A2a",
-      "A2b",
-      "A2a",
-      "A2b"
-    ],
-    "masteries": [
-      3,
-      1,
-      0
     ]
   },
   {
@@ -206,10 +186,11 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0.003
     },
     "attacks": [
-      "chesnaught-0",
-      "chesnaught-1",
-      "chesnaught-2",
-      "chesnaught-3"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "bulletproof",
     "kind": "hero",
@@ -219,17 +200,6 @@ export const POKEMON:PokemonDef[]=[
       "VDR",
       "VVM",
       "VDL"
-    ],
-    "paths": [
-      "A1a",
-      "B1b",
-      "A1b",
-      "B2a"
-    ],
-    "masteries": [
-      2,
-      3,
-      1
     ]
   },
   {
@@ -282,10 +252,11 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0.003
     },
     "attacks": [
-      "trevenant-0",
-      "trevenant-1",
-      "trevenant-2",
-      "trevenant-3"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "harvest",
     "kind": "hero",
@@ -295,17 +266,6 @@ export const POKEMON:PokemonDef[]=[
       "VAL",
       "VDR",
       "SLE"
-    ],
-    "paths": [
-      "B1a",
-      "A1b",
-      "B1a",
-      "A2b"
-    ],
-    "masteries": [
-      3,
-      1,
-      2
     ]
   },
   {
@@ -358,10 +318,11 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "noivern-0",
-      "noivern-1",
-      "noivern-2",
-      "noivern-3"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "infiltrator",
     "kind": "hero",
@@ -371,17 +332,6 @@ export const POKEMON:PokemonDef[]=[
       "SHP",
       "SSE",
       "VSM"
-    ],
-    "paths": [
-      "B2a",
-      "A2b",
-      "B2a",
-      "B1b"
-    ],
-    "masteries": [
-      1,
-      2,
-      3
     ]
   },
   {
@@ -433,10 +383,11 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0.002
     },
     "attacks": [
-      "hawlucha-0",
-      "hawlucha-1",
-      "hawlucha-2",
-      "hawlucha-3"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "unburden",
     "kind": "hero",
@@ -446,17 +397,6 @@ export const POKEMON:PokemonDef[]=[
       "AHL",
       "VAM",
       "ADP"
-    ],
-    "paths": [
-      "B1a",
-      "A1b",
-      "B1a",
-      "A1b"
-    ],
-    "masteries": [
-      0,
-      1,
-      3
     ]
   },
   {
@@ -508,10 +448,11 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0.0034999999999999996
     },
     "attacks": [
-      "snorlax-0",
-      "snorlax-1",
-      "snorlax-2",
-      "snorlax-3"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "thick-fat",
     "kind": "hero",
@@ -521,17 +462,6 @@ export const POKEMON:PokemonDef[]=[
       "VDR",
       "VVD",
       "VRR"
-    ],
-    "paths": [
-      "A1a",
-      "B1b",
-      "A1b",
-      "A1b"
-    ],
-    "masteries": [
-      2,
-      3,
-      1
     ]
   },
   {
@@ -582,10 +512,11 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "zeraora-0",
-      "zeraora-1",
-      "zeraora-2",
-      "zeraora-3"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "volt-absorb",
     "kind": "hero",
@@ -595,17 +526,6 @@ export const POKEMON:PokemonDef[]=[
       "AAP",
       "AML",
       "VAM"
-    ],
-    "paths": [
-      "B1a",
-      "A1b",
-      "B2a",
-      "A1b"
-    ],
-    "masteries": [
-      0,
-      1,
-      3
     ]
   },
   {
@@ -656,10 +576,11 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "mewtwo-0",
-      "mewtwo-1",
-      "mewtwo-2",
-      "mewtwo-3"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "pressure",
     "kind": "hero",
@@ -669,17 +590,6 @@ export const POKEMON:PokemonDef[]=[
       "SSE",
       "SHH",
       "VSS"
-    ],
-    "paths": [
-      "A2a",
-      "A1b",
-      "B2a",
-      "B2b"
-    ],
-    "masteries": [
-      3,
-      1,
-      0
     ]
   },
   {
@@ -731,10 +641,11 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0.003
     },
     "attacks": [
-      "diancie-0",
-      "diancie-1",
-      "diancie-2",
-      "diancie-3"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "clear-body",
     "kind": "hero",
@@ -744,17 +655,6 @@ export const POKEMON:PokemonDef[]=[
       "VSD",
       "VSE",
       "SSR"
-    ],
-    "paths": [
-      "A2a",
-      "A1b",
-      "A1b",
-      "B2a"
-    ],
-    "masteries": [
-      2,
-      3,
-      1
     ]
   },
   {
@@ -805,17 +705,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-regirock-0-J",
-      "native-regirock-1-H",
-      "native-regirock-2-F",
-      "native-regirock-3-K"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "armadura",
     "kind": "pillar",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "regice",
@@ -865,17 +764,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-regice-0-Q",
-      "native-regice-1-B",
-      "native-regice-2-Z",
-      "native-regice-3-X"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "mente",
     "kind": "pillar",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "registeel",
@@ -925,17 +823,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-registeel-0-J",
-      "native-registeel-1-H",
-      "native-registeel-2-S",
-      "native-registeel-3-P"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "colosso",
     "kind": "pillar",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "regieleki",
@@ -985,17 +882,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-regieleki-0-Q",
-      "native-regieleki-1-T",
-      "native-regieleki-2-V",
-      "native-regieleki-3-N"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "ritmo",
     "kind": "pillar",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "regidrago",
@@ -1045,17 +941,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-regidrago-0-Q",
-      "native-regidrago-1-B",
-      "native-regidrago-2-P",
-      "native-regidrago-3-X"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "guardiao",
     "kind": "pillar",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "regigigas",
@@ -1105,17 +1000,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-regigigas-0-J",
-      "native-regigigas-1-H",
-      "native-regigigas-2-F",
-      "native-regigigas-3-K"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "reacao",
     "kind": "pillar",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "tapu-koko",
@@ -1166,17 +1060,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-tapu-koko-0-J",
-      "native-tapu-koko-1-T",
-      "native-tapu-koko-2-W",
-      "native-tapu-koko-3-N"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "foco",
     "kind": "pillar",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "tapu-lele",
@@ -1227,17 +1120,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-tapu-lele-0-Q",
-      "native-tapu-lele-1-B",
-      "native-tapu-lele-2-R",
-      "native-tapu-lele-3-X"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "mente",
     "kind": "pillar",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "tapu-bulu",
@@ -1288,17 +1180,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-tapu-bulu-0-J",
-      "native-tapu-bulu-1-E",
-      "native-tapu-bulu-2-G",
-      "native-tapu-bulu-3-K"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "aura",
     "kind": "pillar",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "tapu-fini",
@@ -1349,17 +1240,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-tapu-fini-0-Q",
-      "native-tapu-fini-1-S",
-      "native-tapu-fini-2-C",
-      "native-tapu-fini-3-Z"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "guardiao",
     "kind": "pillar",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "wo-chien",
@@ -1410,17 +1300,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-wo-chien-0-Q",
-      "native-wo-chien-1-R",
-      "native-wo-chien-2-E",
-      "native-wo-chien-3-Z"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "vigor",
     "kind": "pillar",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "chien-pao",
@@ -1471,17 +1360,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-chien-pao-0-J",
-      "native-chien-pao-1-H",
-      "native-chien-pao-2-V",
-      "native-chien-pao-3-K"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "frenesi",
     "kind": "pillar",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "ting-lu",
@@ -1532,17 +1420,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-ting-lu-0-J",
-      "native-ting-lu-1-P",
-      "native-ting-lu-2-F",
-      "native-ting-lu-3-N"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "tenaz",
     "kind": "pillar",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "chi-yu",
@@ -1593,17 +1480,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-chi-yu-0-Q",
-      "native-chi-yu-1-B",
-      "native-chi-yu-2-W",
-      "native-chi-yu-3-X"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "foco",
     "kind": "pillar",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "articuno",
@@ -1654,18 +1540,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-articuno-0-Q",
-      "native-articuno-1-Z",
-      "native-articuno-2-W",
-      "native-articuno-3-N"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "mente",
     "kind": "wild",
     "difficulty": 3,
     "region": "top",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "moltres",
@@ -1716,18 +1601,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-moltres-0-Q",
-      "native-moltres-1-I",
-      "native-moltres-2-W",
-      "native-moltres-3-X"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "foco",
     "kind": "wild",
     "difficulty": 3,
     "region": "top",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "zapdos",
@@ -1778,18 +1662,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-zapdos-0-Q",
-      "native-zapdos-1-T",
-      "native-zapdos-2-V",
-      "native-zapdos-3-N"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "ritmo",
     "kind": "wild",
     "difficulty": 3,
     "region": "top",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "latios",
@@ -1840,18 +1723,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-latios-0-Q",
-      "native-latios-1-B",
-      "native-latios-2-V",
-      "native-latios-3-X"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "foco",
     "kind": "wild",
     "difficulty": 3,
     "region": "top",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "latias",
@@ -1902,18 +1784,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-latias-0-Q",
-      "native-latias-1-B",
-      "native-latias-2-S",
-      "native-latias-3-G"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "guardiao",
     "kind": "wild",
     "difficulty": 3,
     "region": "top",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "xerneas",
@@ -1963,18 +1844,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-xerneas-0-Q",
-      "native-xerneas-1-G",
-      "native-xerneas-2-C",
-      "native-xerneas-3-X"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "aura",
     "kind": "wild",
     "difficulty": 3,
     "region": "top",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "rayquaza",
@@ -2025,18 +1905,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-rayquaza-0-J",
-      "native-rayquaza-1-B",
-      "native-rayquaza-2-P",
-      "native-rayquaza-3-N"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "frenesi",
     "kind": "wild",
     "difficulty": 4,
     "region": "mid",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "palkia",
@@ -2087,18 +1966,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-palkia-0-Q",
-      "native-palkia-1-B",
-      "native-palkia-2-I",
-      "native-palkia-3-X"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "foco",
     "kind": "wild",
     "difficulty": 4,
     "region": "mid",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "dialga",
@@ -2149,18 +2027,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-dialga-0-Q",
-      "native-dialga-1-T",
-      "native-dialga-2-F",
-      "native-dialga-3-N"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "armadura",
     "kind": "wild",
     "difficulty": 4,
     "region": "mid",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "giratina",
@@ -2211,18 +2088,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-giratina-0-J",
-      "native-giratina-1-A",
-      "native-giratina-2-Z",
-      "native-giratina-3-X"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "colosso",
     "kind": "wild",
     "difficulty": 4,
     "region": "mid",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "groudon",
@@ -2272,18 +2148,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-groudon-0-J",
-      "native-groudon-1-P",
-      "native-groudon-2-W",
-      "native-groudon-3-K"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "tenaz",
     "kind": "wild",
     "difficulty": 4,
     "region": "mid",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "kyogre",
@@ -2333,18 +2208,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-kyogre-0-Q",
-      "native-kyogre-1-B",
-      "native-kyogre-2-W",
-      "native-kyogre-3-N"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "mente",
     "kind": "wild",
     "difficulty": 4,
     "region": "mid",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "entei",
@@ -2394,18 +2268,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-entei-0-J",
-      "native-entei-1-H",
-      "native-entei-2-W",
-      "native-entei-3-X"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "frenesi",
     "kind": "wild",
     "difficulty": 3,
     "region": "bot",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "suicune",
@@ -2455,18 +2328,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-suicune-0-Q",
-      "native-suicune-1-B",
-      "native-suicune-2-C",
-      "native-suicune-3-N"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "vigor",
     "kind": "wild",
     "difficulty": 3,
     "region": "bot",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "raikou",
@@ -2516,18 +2388,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-raikou-0-Q",
-      "native-raikou-1-T",
-      "native-raikou-2-V",
-      "native-raikou-3-N"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "ritmo",
     "kind": "wild",
     "difficulty": 3,
     "region": "bot",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "volcanion",
@@ -2578,18 +2449,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-volcanion-0-Q",
-      "native-volcanion-1-I",
-      "native-volcanion-2-Z",
-      "native-volcanion-3-X"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "colosso",
     "kind": "wild",
     "difficulty": 3,
     "region": "bot",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "heatran",
@@ -2640,18 +2510,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-heatran-0-Q",
-      "native-heatran-1-I",
-      "native-heatran-2-F",
-      "native-heatran-3-X"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "armadura",
     "kind": "wild",
     "difficulty": 3,
     "region": "bot",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "yveltal",
@@ -2702,18 +2571,17 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-yveltal-0-Q",
-      "native-yveltal-1-E",
-      "native-yveltal-2-A",
-      "native-yveltal-3-N"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "dreno",
     "kind": "wild",
     "difficulty": 3,
     "region": "bot",
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "sandshrew",
@@ -2763,17 +2631,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-sandshrew-0-J",
-      "native-sandshrew-1-H",
-      "native-sandshrew-2-F",
-      "native-sandshrew-3-V"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "armadura",
     "kind": "wild",
     "difficulty": 1,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "cacnea",
@@ -2823,17 +2690,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-cacnea-0-J",
-      "native-cacnea-1-Q",
-      "native-cacnea-2-R",
-      "native-cacnea-3-E"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "predador",
     "kind": "wild",
     "difficulty": 1,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "trapinch",
@@ -2883,17 +2749,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-trapinch-0-J",
-      "native-trapinch-1-H",
-      "native-trapinch-2-A",
-      "native-trapinch-3-K"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "reacao",
     "kind": "wild",
     "difficulty": 2,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "krookodile",
@@ -2944,17 +2809,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-krookodile-0-J",
-      "native-krookodile-1-H",
-      "native-krookodile-2-P",
-      "native-krookodile-3-K"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "frenesi",
     "kind": "wild",
     "difficulty": 3,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "shroomish",
@@ -3004,17 +2868,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-shroomish-0-Q",
-      "native-shroomish-1-R",
-      "native-shroomish-2-Z",
-      "native-shroomish-3-C"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "vigor",
     "kind": "wild",
     "difficulty": 1,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "hoothoot",
@@ -3065,17 +2928,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-hoothoot-0-Q",
-      "native-hoothoot-1-B",
-      "native-hoothoot-2-V",
-      "native-hoothoot-3-T"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "agil",
     "kind": "wild",
     "difficulty": 1,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "pumpkaboo",
@@ -3126,17 +2988,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-pumpkaboo-0-Q",
-      "native-pumpkaboo-1-R",
-      "native-pumpkaboo-2-E",
-      "native-pumpkaboo-3-Z"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "dreno",
     "kind": "wild",
     "difficulty": 2,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "ursaring",
@@ -3186,17 +3047,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-ursaring-0-J",
-      "native-ursaring-1-H",
-      "native-ursaring-2-F",
-      "native-ursaring-3-K"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "colosso",
     "kind": "wild",
     "difficulty": 3,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "metagross",
@@ -3247,17 +3107,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-metagross-0-J",
-      "native-metagross-1-B",
-      "native-metagross-2-F",
-      "native-metagross-3-K"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "armadura",
     "kind": "wild",
     "difficulty": 3,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "hydreigon",
@@ -3308,17 +3167,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-hydreigon-0-Q",
-      "native-hydreigon-1-B",
-      "native-hydreigon-2-I",
-      "native-hydreigon-3-X"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "foco",
     "kind": "wild",
     "difficulty": 3,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "snorunt",
@@ -3368,17 +3226,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-snorunt-0-Q",
-      "native-snorunt-1-J",
-      "native-snorunt-2-T",
-      "native-snorunt-3-V"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "mente",
     "kind": "free",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "swinub",
@@ -3429,17 +3286,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-swinub-0-J",
-      "native-swinub-1-H",
-      "native-swinub-2-F",
-      "native-swinub-3-P"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "armadura",
     "kind": "free",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "magnemite",
@@ -3490,17 +3346,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-magnemite-0-Q",
-      "native-magnemite-1-T",
-      "native-magnemite-2-V",
-      "native-magnemite-3-B"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "reserva",
     "kind": "free",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "klink",
@@ -3550,17 +3405,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-klink-0-J",
-      "native-klink-1-H",
-      "native-klink-2-F",
-      "native-klink-3-P"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "armadura",
     "kind": "free",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "krabby",
@@ -3610,17 +3464,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-krabby-0-J",
-      "native-krabby-1-H",
-      "native-krabby-2-F",
-      "native-krabby-3-P"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "armadura",
     "kind": "free",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   },
   {
     "id": "wingull",
@@ -3671,17 +3524,16 @@ export const POKEMON:PokemonDef[]=[
       "Ten": 0
     },
     "attacks": [
-      "native-wingull-0-Q",
-      "native-wingull-1-B",
-      "native-wingull-2-V",
-      "native-wingull-3-T"
+      "fireball",
+      "firejet",
+      "firebeam",
+      "firedash",
+      "fireorbs"
     ],
     "passive": "agil",
     "kind": "free",
     "difficulty": 0,
-    "recipes": [],
-    "paths": [],
-    "masteries": []
+    "recipes": []
   }
 ];
 export const CAMPS=[{"def":"sandshrew","x":34,"y":35},{"def":"cacnea","x":52,"y":24},{"def":"trapinch","x":62,"y":35},{"def":"krookodile","x":76,"y":18},{"def":"shroomish","x":34,"y":64},{"def":"hoothoot","x":52,"y":75},{"def":"pumpkaboo","x":62,"y":64},{"def":"ursaring","x":76,"y":79},{"def":"metagross","x":89,"y":42},{"def":"hydreigon","x":90,"y":57}];

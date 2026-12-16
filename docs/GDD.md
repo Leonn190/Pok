@@ -2065,3 +2065,18 @@ Carregar só arte do menu e retratos no início; durante draft carregar cenário
 ---
 
 **Fim do GDD 4.0 — pronto para implementação.**
+
+
+## 34. Sistema de ataques — etapa Fogo (16/12/2026)
+
+Esta seção substitui as regras anteriores de catálogo, árvores, maestria e controles de ataque (inclusive fichas antigas das seções 4, 5, 6, 25 e 26). Atributos, economia, itens, passivas, captura e exército mantêm suas regras.
+
+- Básico independente, sem progressão/custo: M1, repetido ao segurar. Perfil físico melee ou especial ranged derivado provisoriamente da comparação Atk/SpA da ficha. HVl: coeficiente 1 para básico, 0,4 para especiais, na mesma fórmula de aceleração.
+- Pool global provisória: `fireball`, `firejet`, `firebeam`, `firedash`, `fireorbs`. Quatro escolhas distintas, sem movesets por espécie. NPCs recebem quatro escolhas reproduzíveis na criação; tropas gratuitas preservam multiplicadores ofensivos 0,6 e de efeitos/utilidade 0,5.
+- Especiais: M2 / Shift / Q / E. Bola/Investida miram enquanto segurados e executam ao soltar; Jato/Raio canalizam enquanto segurados, com cooldown no encerramento; Esferas invocam ao pressionar.
+- Níveis 1–4: aprender; 5–8: especialização A/B permanente; 9–12: melhoria I; 13–16: melhoria II; 17–20: só atributos. Pontos guardados conservam fase, derivada dos níveis e estágios consumidos. O nível 1 concede uma única escolha.
+- Cada especial tem quatro estágios. Parâmetros e dez caminhos estão centralizados em `src/content/attacks.ts`. Execuções e órbitas conservam a definição comprometida; upgrades não reiniciam cooldown.
+- Cone/linha usam DPS convertido pelo quantum real de ticks (30 Hz), com energia verificada antes do dano. Movimento de canalização: 80% no Jato, 60% no Raio. IA mantém canalização até 3s enquanto alvo e alcance continuam válidos.
+- Órbitas duram 8s, três identidades, contato com intervalo por alvo/esfera e +3% de velocidade por esfera. Um acerto básico consome uma esfera e cria projétil próprio. Autoqueimadura da Investida usa o processamento oficial de status/dano, sem atribuir recompensa/vampirismo ao próprio usuário.
+- Valores iniciais de balanceamento são provisórios. Sprites e metadados existentes são preservados; VFX e ícones são procedurais. Preferências de teclas v2 preservam movimento/utilidades e transferem o antigo terceiro atalho para especial 2; especial 3 inicia em Q.
+- Protocolo 2 / conteúdo `4.2.0-fire`: cliente e backend precisam ser publicados juntos. Não publicar um lado isolado.
